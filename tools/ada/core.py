@@ -20,6 +20,9 @@ SITE = {
     "form_endpoint": "",
     # Liens des réseaux sociaux : seuls ceux renseignés sont affichés dans le pied de page.
     "social": {"linkedin": "", "facebook": "", "youtube": "", "whatsapp": ""},
+    # Adresse de connexion du produit ARCHIVA360 (le vrai produit, installé sur son propre serveur).
+    "app_login": "https://archiva.adarchives.pro/connexion/",
+    # Ancien prototype de comptes (Appwrite Cloud) : retiré du site, réglages gardés pour mémoire.
     # Comptes en ligne ARCHIVA360 (Appwrite Cloud, offre gratuite) — voir README, section « Comptes en ligne ».
     # Vide = les pages de connexion affichent « comptes en cours d'activation ».
     "appwrite": {"endpoint": "https://fra.cloud.appwrite.io/v1", "project": "6abdbd56000fbe8e3bc7", "team": "archiva360",
@@ -501,7 +504,7 @@ def render(page):
 <link rel="profile" href="https://gmpg.org/xfn/11">
 <title>{html.escape(seo)}</title>
 <meta name="description" content="{desc}">
-<meta name="robots" content="{"noindex, follow" if page.path in ("recherche/", "espace-client/") else "index, follow, max-image-preview:large"}">
+<meta name="robots" content="{"noindex, follow" if page.path in ("recherche/", "espace-client/", "archiva360/connexion/", "archiva360/espace/") else "index, follow, max-image-preview:large"}">
 <link rel="canonical" href="{canonical}">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:type" content="{og_type}">

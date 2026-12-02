@@ -1,14 +1,10 @@
 // ARCHIVA360 — service worker (généré par tools/build.py, ne pas modifier à la main).
 // Pages : réseau d'abord, copie locale si hors connexion. Fichiers du thème : copie locale, mise à jour en arrière-plan.
-// Les appels à Appwrite (autre domaine) ne passent jamais par le cache.
 const CACHE = 'archiva360-v1.8.1';
 const PRECACHE = [
-  "./connexion/",
-  "./espace/",
   "./demo-interactive/",
   "./manifest.webmanifest",
   "../wp-content/themes/ada-archives/assets/css/archiva360-demo.css?ver=1.8.1",
-  "../wp-content/themes/ada-archives/assets/js/archiva360-auth.js?ver=1.8.1",
   "../wp-content/themes/ada-archives/assets/js/archiva360-pwa.js?ver=1.8.1",
   "../wp-content/themes/ada-archives/assets/js/archiva360-demo.js?ver=1.8.1",
   "../wp-content/themes/ada-archives/assets/fonts/inter-latin.woff2",
@@ -35,7 +31,7 @@ self.addEventListener('fetch', e => {
       if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
       return res;
     }).catch(() => caches.match(req, { ignoreSearch: true })
-      .then(hit => hit || caches.match('./connexion/'))));
+      .then(hit => hit || caches.match('./demo-interactive/'))));
     return;
   }
   e.respondWith(caches.match(req).then(hit => {

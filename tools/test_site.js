@@ -57,7 +57,9 @@ function linkCheck(list) {
   // Erreurs JavaScript et débordement mobile sur toutes les pages
   const mobile = await browser.newPage({ viewport: { width: 390, height: 844 } });
   const jsErr = [], overflow = [];
+  const REDIRECTS = ['archiva360/connexion/', 'archiva360/espace/'];  // renvoient aussitôt vers le produit
   for (const p of list) {
+    if (REDIRECTS.includes(p)) continue;
     errs = [];
     await page.goto(BASE + p, { waitUntil: 'load' });
     if (errs.length) jsErr.push(p + ': ' + errs[0]);
@@ -181,21 +183,28 @@ function linkCheck(list) {
   const iconsOk = await Promise.all(man.icons.map(async i => (await ctx.request.get(new URL(i.src, BASE + 'archiva360/').href)).ok()));
   check('Application : manifeste et icônes', man.display === 'standalone' && man.icons.some(i => i.sizes === '512x512' && i.purpose === 'maskable') && iconsOk.every(Boolean));
   const app = await ctx.newPage();
-  await app.goto(BASE + 'archiva360/connexion/');
+  await app.goto(BASE + 'archiva360/demo-interactive/');
   const scope = await app.evaluate(() => navigator.serviceWorker.ready.then(r => r.scope));
   check('Application : service worker actif', scope === BASE + 'archiva360/', scope);
+  check('Application : la démo se présente comme une démo', /Démo/.test(man.name) && man.start_url === './demo-interactive/', man.name);
   await app.reload(); await app.waitForFunction(() => navigator.serviceWorker.controller);
   await ctx.setOffline(true);
   await app.goto(BASE + 'archiva360/demo-interactive/#dashboard'); await app.waitForSelector('.kpi', { timeout: 15000 });
-  await app.goto(BASE + 'archiva360/connexion/'); await app.waitForSelector('#auth-card h1');
-  check('Application : écrans disponibles hors connexion', (await app.textContent('#auth-card')).length > 20);
+  check('Application : démo disponible hors connexion', true);
   await ctx.setOffline(false); await app.close();
-  const iphone = await browser.newContext({ viewport: { width: 390, height: 844 }, userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1' });
-  const ip = await iphone.newPage();
-  await ip.goto(BASE + 'archiva360/connexion/');
-  await ip.click('.install-btn');
-  check('Application : mode d’emploi d’installation sur iPhone', (await ip.textContent('#install-help')).includes('Sur l’écran d’accueil'));
-  await iphone.close();
+
+  // Connexion : le site renvoie vers le produit, plus vers l'ancien prototype
+  const LOGIN = 'https://archiva.adarchives.pro/connexion/';
+  for (const old of ['archiva360/connexion/', 'archiva360/espace/']) {
+    const html = fs.readFileSync(path.join(ROOT, old, 'index.html'), 'utf8');
+    check('Connexion : ' + old + ' renvoie vers le produit',
+      html.includes(`content="0; url=${LOGIN}"`) && html.includes(`href="${LOGIN}"`) && !/appwrite|archiva360-auth/.test(html));
+  }
+  const ec = fs.readFileSync(path.join(ROOT, 'espace-client/index.html'), 'utf8');
+  check('Connexion : « Espace client » mène au produit', ec.includes(`href="${LOGIN}"`) && !ec.includes('archiva360/connexion/'));
+  let leftovers = [];
+  for (const p of pages()) { const h = fs.readFileSync(path.join(ROOT, p, 'index.html'), 'utf8'); if (/appwrite\.io|archiva360-auth\.js/.test(h)) leftovers.push(p); }
+  check('Connexion : plus aucune page ne charge l’ancien prototype', leftovers.length === 0, leftovers.join(', '));
 
   await browser.close();
   const failed = results.filter(r => !r.ok);

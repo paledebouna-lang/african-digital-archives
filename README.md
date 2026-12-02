@@ -42,10 +42,11 @@ node tools/test_site.js           # rejoue les tests automatiques (site servi su
   empreintes et contrôle d'intégrité, versement au SAE, règles de conservation, Retention Center, gel juridique,
   élimination avec certificat, archives physiques et QR codes, rôles, journal d'audit chaîné, conformité,
   sauvegarde et restauration. Les données restent dans le navigateur (IndexedDB).
-- **Comptes en ligne ARCHIVA360** (`/archiva360/connexion/`, `/archiva360/espace/`) : connexion, mot de passe
-  oublié, invitation par e-mail, « Mon compte » et « Utilisateurs et rôles » (Administrateur, Archiviste, Records
-  manager, Employé, Auditeur). Les comptes sont hébergés sur Appwrite Cloud (offre gratuite) ; voir ci-dessous.
-- **Application installable ARCHIVA GO / ARCHIVA360** (PWA) : `archiva360/manifest.webmanifest` et `archiva360/sw.js`
+- **Connexion à ARCHIVA360** : le lien « Espace client » mène au produit (`SITE["app_login"]`, aujourd'hui
+  `https://archiva.adarchives.pro/connexion/`). Les anciennes adresses `/archiva360/connexion/` et `/archiva360/espace/`
+  y renvoient. L'ancien prototype de comptes (Appwrite Cloud) n'est plus utilisé par le site ; ses outils
+  (`tools/appwrite_setup.mjs`, `tools/appwrite-function/`, `tools/test_accounts.js`, section ci-dessous) sont gardés pour mémoire.
+- **Démo installable** (PWA ; la vraie application ARCHIVA GO s'installe depuis l'adresse du produit) : `archiva360/manifest.webmanifest` et `archiva360/sw.js`
   sont générés par `tools/build.py`. Bouton « Installer l'application » sur Android, mode d'emploi sur iPhone,
   écrans disponibles hors connexion. Icônes : `wp-content/uploads/2026/09/archiva360-app-*.png`.
 - **Document Health Check**, recherche interne, glossaire filtrable, démonstration d'empreinte.
