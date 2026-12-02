@@ -13,7 +13,7 @@ SECTORS = [
                      ("Délibérations, marchés, guichet", "Des modules prêts à l'emploi pour les instances, les marchés publics et les demandes des usagers. Le portail ouvert aux citoyens est prévu.", "globe"),
                      ("Archivage réglementaire", "Règles de conservation par type d'acte, sort final, versement aux archives historiques.", "archive")],
         "case": ("Exemple : une mairie et ses 3 millions de pages", "Audit, classement, inventaire, numérisation, OCR, indexation, contrôle qualité, import dans ARCHIVA360, création des règles de conservation. Résultat : un document retrouvé en quelques secondes au lieu d'heures de recherche dans les armoires.", "blog/numeriser-3-millions-de-pages-methode/"),
-        "shot": "archiva360-archives-physiques.webp",
+        "shot": "archiva360-localisation.webp",
     },
     {
         "slug": "banque", "name": "Banque et microfinance", "short": "Banque", "icon": "bank", "edition": "Enterprise",
@@ -25,7 +25,7 @@ SECTORS = [
                      ("Échéances", "Une alerte avant l'échéance d'un contrat ou d'une garantie, selon les règles que vous définissez ; les échéances de conservation au calendrier.", "clock"),
                      ("Audit trail", "Qui a consulté quel dossier, et quand : prêt pour les contrôles.", "eye")],
         "case": ("La recherche au service de la conformité", "« Toutes les garanties expirant avant le 31/12 », « Dossiers de crédit supérieurs à 50 millions FCFA » : la recherche traduit la phrase en critères et répond dans le respect des droits de chacun.", "solutions/ia-documentaire/"),
-        "shot": "archiva360-security-center.webp",
+        "shot": "archiva360-profils-droits.webp",
     },
     {
         "slug": "assurance", "name": "Assurance", "short": "Assurance", "icon": "umbrella", "edition": "Enterprise",
@@ -37,7 +37,7 @@ SECTORS = [
                      ("Circuits de validation", "Circuits d'indemnisation dessinés à l'écran : étapes, décisions, validations et signature au parapheur.", "workflow"),
                      ("Documents audiovisuels", "Photos, vidéos et enregistrements conservés comme des documents, avec métadonnées. Ils ne se lisent pas encore dans le navigateur.", "play")],
         "case": ("Des circuits adaptés aux montants", "Un circuit peut prévoir une étape de décision qui envoie les dossiers importants vers une validation supplémentaire. Le dossier clos suit ensuite sa règle de conservation.", "solutions/workflow-courrier/"),
-        "shot": "archiva360-workflow.webp",
+        "shot": "archiva360-circuit.webp",
     },
     {
         "slug": "sante", "name": "Santé", "short": "Santé", "icon": "heart-pulse", "edition": "Enterprise ou Government",
@@ -49,7 +49,7 @@ SECTORS = [
                      ("Hébergement maîtrisé", "Installation sur site ou sur un serveur dédié pour les établissements qui le souhaitent.", "server"),
                      ("Traçabilité complète", "Chaque consultation de dossier est enregistrée et contrôlable.", "eye")],
         "case": ("Un module sur mesure pour votre établissement", "Il n'existe pas encore de module santé prêt à l'emploi. Nous le construisons avec vous, sans développement : types de dossiers, métadonnées, circuits et droits d'accès, après l'étude de protection des données.", "solutions/securite/"),
-        "shot": "archiva360-security-center.webp",
+        "shot": "archiva360-profils-droits.webp",
         "note": "Les projets dans le secteur de la santé font systématiquement l'objet d'une étude préalable de protection des données, menée avec votre délégué à la protection des données et un juriste.",
     },
     {
@@ -62,7 +62,7 @@ SECTORS = [
                      ("Bibliothèque numérique", "Mémoires et thèses retrouvés en plein texte par les personnes habilitées. La consultation ouverte au public est prévue.", "library"),
                      ("Conservation permanente", "Conservation définitive des registres et procès-verbaux, avec contrôle d'intégrité périodique.", "layers")],
         "case": ("Un diplôme vérifiable en quelques secondes", "Chaque diplôme signé dans ARCHIVA360 reçoit un code de vérification. Sur une page publique, un employeur saisit ce code et voit si le diplôme a bien été délivré, et à qui.", "solutions/workflow-courrier/"),
-        "shot": "archiva360-recherche-intelligente.webp",
+        "shot": "archiva360-recherche.webp",
     },
     {
         "slug": "industrie", "name": "Industrie, énergie et BTP", "short": "Industrie", "icon": "factory", "edition": "Enterprise",
@@ -74,7 +74,7 @@ SECTORS = [
                      ("Capture sur chantier", "Avec ARCHIVA GO, la photo d'un document part dans la capture. Une connexion est nécessaire : rien n'est gardé sur le téléphone.", "smartphone"),
                      ("Documents liés", "Un équipement, ses plans, ses certificats et ses rapports de maintenance reliés.", "link")],
         "case": ("Un dossier par ouvrage", "Chaque ouvrage ou installation dispose d'un dossier structuré : études, plans, permis, réception, maintenance. Il se transmet sans perte d'un exploitant à l'autre.", "services/numerisation/"),
-        "shot": "archiva360-plan-de-classement.webp",
+        "shot": "archiva360-classification.webp",
     },
     {
         "slug": "immobilier", "name": "Immobilier et foncier", "short": "Immobilier", "icon": "home", "edition": "Cloud ou Enterprise",
@@ -86,7 +86,7 @@ SECTORS = [
                      ("Dossier par bien", "Toutes les pièces d'un bien réunies, du titre aux photos.", "home"),
                      ("Accès maîtrisé", "Droits par dossier pour vos équipes. Le partage avec une personne extérieure (acquéreur, notaire, banque) n'est pas encore livré.", "link")],
         "case": ("Connecté à votre écosystème", "ARCHIVA360 peut se connecter à vos outils de gestion immobilière par API, pour que les pièces de chaque bien arrivent dans son dossier documentaire.", "solutions/ged/"),
-        "shot": "archiva360-archives-physiques.webp",
+        "shot": "archiva360-localisation.webp",
     },
     {
         "slug": "juridique", "name": "Juridique", "short": "Juridique", "icon": "scale", "edition": "Cloud ou Enterprise",
@@ -98,7 +98,7 @@ SECTORS = [
                      ("Gel juridique", "Suspension des destructions pour les dossiers en contentieux.", "lock"),
                      ("Signature électronique", "Circuits de validation et signature simple au parapheur. La signature par certificat est prévue.", "pen")],
         "case": ("Un dossier de contentieux à l'abri", "Les pièces d'un contentieux sont réunies dans un dossier d'affaire et placées sous gel juridique : aucune modification, aucune élimination tant que le gel n'est pas levé par une personne habilitée.", "solutions/sae/"),
-        "shot": "archiva360-archiva-ai.webp",
+        "shot": "archiva360-assistant.webp",
     },
     {
         "slug": "ong", "name": "ONG et organismes internationaux", "short": "ONG", "icon": "hands", "edition": "Cloud ou Enterprise",
@@ -110,7 +110,7 @@ SECTORS = [
                      ("Français et anglais", "Interface bilingue pour les équipes et les partenaires.", "users"),
                      ("Offre Cloud", "Démarrage sans infrastructure : ADA héberge, sauvegarde et met à jour.", "cloud")],
         "case": ("Un audit bailleur préparé en quelques heures", "Toutes les pièces d'un projet réunies et classées. L'auditeur reçoit un compte en lecture seule, limité aux dossiers du projet, que vous fermez après l'audit ; ses consultations sont inscrites au journal.", "solutions/sae/"),
-        "shot": "archiva360-audit-trail.webp",
+        "shot": "archiva360-journal-audit.webp",
     },
     {
         "slug": "patrimoine", "name": "Patrimoine et culture", "short": "Patrimoine", "icon": "library", "edition": "Heritage",
@@ -122,7 +122,7 @@ SECTORS = [
                      ("Description et recherche", "Métadonnées, thésaurus et recherche plein texte sur les fonds numérisés.", "library"),
                      ("Portail public", "La mise en ligne des fonds autorisés pour les chercheurs et le public est prévue ; elle n'est pas encore livrée.", "globe")],
         "case": ("ARCHIVA Heritage", "Une offre de services dédiée aux institutions patrimoniales : numérisation, description et plan de préservation ; la diffusion en ligne viendra avec le portail public. Pour que la mémoire documentaire africaine reste accessible aux générations futures.", "solutions/preservation-numerique/"),
-        "shot": "archiva360-recherche-intelligente.webp",
+        "shot": "archiva360-recherche.webp",
     },
 ]
 
