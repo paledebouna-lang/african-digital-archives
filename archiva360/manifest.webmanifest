@@ -1,11 +1,11 @@
 {
-  "id": "./espace/",
-  "name": "ARCHIVA360",
-  "short_name": "ARCHIVA360",
-  "description": "ARCHIVA360 par African Digital Archives : vos archives, vos utilisateurs et vos rôles, depuis votre téléphone.",
+  "id": "./demo-interactive/",
+  "name": "Démo ARCHIVA360",
+  "short_name": "Démo ARCHIVA360",
+  "description": "La démo interactive d'ARCHIVA360 par African Digital Archives. Ce n'est pas le produit : ses données restent dans votre navigateur.",
   "lang": "fr",
   "dir": "ltr",
-  "start_url": "./espace/",
+  "start_url": "./demo-interactive/",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
@@ -36,14 +36,6 @@
     }
   ],
   "shortcuts": [
-    {
-      "name": "Utilisateurs et rôles",
-      "url": "./espace/#utilisateurs"
-    },
-    {
-      "name": "Mon compte",
-      "url": "./espace/#compte"
-    },
     {
       "name": "Démo interactive",
       "url": "./demo-interactive/"
