@@ -104,7 +104,7 @@ SOLUTIONS = [
         "slug": "archives-physiques", "title": "Archives physiques", "short": "Archives physiques", "icon": "box",
         "desc": "Savoir où se trouve l'original papier de chaque document. Le suivi complet des boîtes, par étiquette et par code, est en préparation.",
         "hero": "Beaucoup de dossiers sont hybrides : une partie papier, une partie numérique. ARCHIVA360 indique dès aujourd'hui où se trouve l'original ; le suivi des boîtes et de leurs mouvements est la prochaine étape.",
-        "shot": ("archiva360-localisation.webp", "Capture d'écran : arborescence des emplacements physiques"),
+        "shot": ("archiva360-localisation.webp", "Capture d'écran : emplacements physiques des originaux papier"),
         "features": [
             ("Localisation", "Site, salle, épi, travée, tablette, boîte : chaque emplacement a sa cote. <b>Disponible.</b>", "map-pin"),
             ("Lien papier–numérique", "La fiche du document indique où se trouve l'original. <b>Disponible.</b>", "link"),
