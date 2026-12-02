@@ -43,7 +43,7 @@ POSTS = [
 <h2 id="ransomware">Et le ransomware ?</h2>
 <p>Un rançongiciel chiffre tout ce qu'il peut atteindre, y compris des sauvegardes accessibles depuis le réseau. D'où l'importance d'une copie isolée ou immuable, que l'attaquant ne peut ni modifier ni supprimer, et de droits d'administration strictement limités.</p>
 <h2 id="tester">Une sauvegarde non testée n'existe pas</h2>
-<p>Beaucoup d'organisations découvrent le jour de l'incident que leurs sauvegardes sont incomplètes ou illisibles. Un test de restauration régulier, documenté, est indispensable. Dans ARCHIVA360, le Compliance Center signale les sauvegardes non vérifiées.</p>
+<p>Beaucoup d'organisations découvrent le jour de l'incident que leurs sauvegardes sont incomplètes ou illisibles. Un test de restauration régulier, documenté, est indispensable. ARCHIVA360 alerte quand la dernière sauvegarde est trop ancienne, et permet d'essayer une restauration sans toucher aux données en service.</p>
 <h2 id="papier">Et le papier ?</h2>
 <p>La numérisation est aussi une sauvegarde de vos archives papier. Un registre numérisé, dont la copie est conservée hors site, survit à la perte de l'original. C'est souvent l'argument décisif pour les administrations et les fonds historiques.</p>
 <h2 id="checklist">Votre check-list</h2>

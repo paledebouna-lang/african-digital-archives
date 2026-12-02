@@ -237,12 +237,12 @@ N6 = {
             "html": """
 <p>L'administrateur est le gardien de la sécurité de la plateforme au quotidien.</p>
 <h3>Sécuriser les accès</h3>
-<ul><li><strong>Authentification multifacteur (MFA)</strong> obligatoire, au minimum pour les administrateurs, archivistes et accès au coffre-fort.</li>
+<ul><li><strong>Authentification multifacteur (MFA)</strong> obligatoire, au minimum pour les administrateurs et les archivistes.</li>
 <li><strong>Authentification unique (SSO)</strong> avec l'annuaire de l'organisation quand c'est possible : un départ désactive tous les accès d'un coup.</li>
 <li><strong>Politique de mots de passe</strong> et durée de session adaptées.</li>
-<li><strong>Coffre-fort (Archive Vault)</strong> pour les documents les plus sensibles, avec accès nominatifs et justifiés.</li></ul>
+<li><strong>Niveau de confidentialité le plus élevé</strong> pour les documents les plus sensibles, avec des accès nominatifs.</li></ul>
 <h3>Surveiller</h3>
-<p>Le <strong>Security Center</strong> affiche connexions, échecs, sessions, appareils, téléchargements inhabituels et droits excessifs. Un pic d'échecs de connexion ou un téléchargement massif doit déclencher une vérification.</p>
+<p>Le <strong>journal d'audit</strong> enregistre connexions, échecs, consultations et téléchargements ; la plateforme alerte par e-mail en cas d'échecs de connexion répétés. Un pic d'échecs, un téléchargement massif ou des droits trop larges doivent déclencher une vérification.</p>
 <h3>Sauvegarder et restaurer</h3>
 <p>Règle 3-2-1, copie hors site, copie isolée. Mais surtout : <strong>tester la restauration</strong>. Une sauvegarde jamais restaurée est une hypothèse, pas une garantie. Fixez deux objectifs :</p>
 <ul><li><strong>RPO</strong> (perte de données maximale admissible) : jusqu'à quel point dans le passé doit-on pouvoir revenir ? Par exemple, la veille au soir.</li>
@@ -250,14 +250,14 @@ N6 = {
 <h3>Le plan de reprise</h3>
 <p>Qui fait quoi en cas d'incident ? Qui décide, qui restaure, qui communique ? Le plan est écrit, connu et exercé au moins une fois par an.</p>
 <div class="lesson-practice"><p><strong>Exercice dans la démo</strong></p><p>Dans la <a href="~/archiva360/demo-interactive/">démo interactive</a>, ouvrez « Sauvegarde » et exportez une sauvegarde complète. Supprimez un document de démonstration, puis restaurez la sauvegarde : le document revient, avec son empreinte d'origine.</p></div>
-<div class="lesson-key"><p><strong>À retenir</strong></p><ul><li>MFA, SSO, coffre-fort, surveillance des anomalies.</li><li>3-2-1 et tests de restauration réguliers.</li><li>RPO, RTO et plan de reprise écrit et exercé.</li></ul></div>""",
+<div class="lesson-key"><p><strong>À retenir</strong></p><ul><li>MFA, SSO, confidentialité, surveillance des anomalies.</li><li>3-2-1 et tests de restauration réguliers.</li><li>RPO, RTO et plan de reprise écrit et exercé.</li></ul></div>""",
             "quiz": [
                 Q("Que mesure le RTO ?",
                   ["La durée maximale d'interruption admissible", "La perte de données maximale admissible", "Le nombre d'utilisateurs", "Le volume de stockage"], 0,
                   "RTO = temps de reprise ; RPO = point de reprise (perte de données)."),
                 Q("Une sauvegarde qui n'a jamais été restaurée est une garantie suffisante.", VF, 1,
                   "Seul un test de restauration prouve que la sauvegarde est exploitable."),
-                Q("Quels signaux du Security Center doivent alerter ?",
+                Q("Quels signaux du journal d'audit doivent alerter ?",
                   ["Un pic d'échecs de connexion", "Un téléchargement massif inhabituel", "Des droits excessifs", "Une connexion réussie habituelle"], [0, 1, 2],
                   "Les anomalies sont à vérifier ; une connexion normale ne l'est pas."),
                 Q("Quel avantage apporte le SSO lors du départ d'un salarié ?",
@@ -273,23 +273,23 @@ N6 = {
 <p>Volume de documents, documents archivés, stockage utilisé, documents à échéance, workflows en attente, alertes de sécurité. L'administrateur le consulte chaque semaine et le présente à la direction chaque trimestre.</p>
 <h3>Le Retention Center</h3>
 <p>Il liste les documents qui arrivent à échéance. Le processus : filtrer par série → vérifier les gels juridiques → faire valider par le responsable → appliquer le sort final → générer le certificat d'élimination. <strong>Aucune élimination n'est automatique.</strong></p>
-<h3>Le Compliance Center</h3>
-<p>Il signale les écarts : documents sans métadonnées obligatoires, utilisateurs avec des droits excessifs, sauvegardes non vérifiées, contrôles d'intégrité en échec. Chaque écart devient une action avec un responsable et une date.</p>
+<h3>Les contrôles</h3>
+<p>L'état du serveur et le contrôle d'intégrité signalent les écarts : service arrêté, disque presque plein, sauvegarde trop ancienne, empreinte qui ne correspond plus. La revue des droits et des métadonnées manquantes reste un travail régulier de l'administrateur. Chaque écart devient une action avec un responsable et une date.</p>
 <h3>L'audit trail</h3>
 <p>Qui, quoi, quand, depuis où, quelle action : le journal sert aux enquêtes internes, aux audits externes et à la preuve. L'administrateur sait l'interroger (par utilisateur, par document, par période) et l'exporter pour un auditeur.</p>
 <h3>Les indicateurs d'activité</h3>
 <p>Pages numérisées, documents archivés, recherches effectuées, délai moyen des workflows, taux d'erreur OCR, disponibilité de la plateforme. Ce sont aussi les indicateurs qui démontrent la valeur du projet à la direction.</p>
 <div class="lesson-practice"><p><strong>Exercice dans la démo</strong></p><p>Dans la <a href="~/archiva360/demo-interactive/">démo interactive</a>, ouvrez le Retention Center. Placez un document sous gel juridique, puis essayez de l'éliminer : la plateforme refuse. Levez le gel, éliminez-le en tant qu'Archiviste, et retrouvez le certificat d'élimination dans l'Audit trail.</p></div>
-<div class="lesson-key"><p><strong>À retenir</strong></p><ul><li>Tableau de bord hebdomadaire, bilan trimestriel à la direction.</li><li>Retention Center : jamais d'élimination automatique.</li><li>Compliance Center : chaque écart devient une action.</li></ul></div>""",
+<div class="lesson-key"><p><strong>À retenir</strong></p><ul><li>Tableau de bord hebdomadaire, bilan trimestriel à la direction.</li><li>Retention Center : jamais d'élimination automatique.</li><li>Contrôles : chaque écart devient une action.</li></ul></div>""",
             "quiz": [
                 Q("Dans le Retention Center, les documents arrivés à échéance sont éliminés automatiquement.", VF, 1,
                   "Aucune élimination n'est automatique : vérification, validation, puis action tracée."),
                 Q("Que faut-il vérifier avant d'éliminer un document arrivé à échéance ?",
                   ["L'absence de gel juridique", "La validation du responsable habilité", "La couleur du dossier", "La taille du fichier"], [0, 1],
                   "Gel juridique et validation : deux conditions indispensables."),
-                Q("Quel outil signale les documents sans métadonnées obligatoires ?",
-                  ["Le Compliance Center", "Le moteur de recherche", "La messagerie", "Le scanner"], 0,
-                  "Le Compliance Center centralise les écarts de conformité."),
+                Q("Quel contrôle signale un fichier altéré ?",
+                  ["Le contrôle d'intégrité", "Le moteur de recherche", "La messagerie", "Le scanner"], 0,
+                  "Le contrôle d'intégrité recalcule les empreintes et signale tout écart."),
                 Q("À quoi sert l'export de l'audit trail ?",
                   ["À fournir des preuves à un auditeur", "À supprimer des documents", "À changer de rôle", "À numériser"], 0,
                   "Le journal exporté documente les opérations pour un audit."),

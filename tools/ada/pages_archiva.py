@@ -2,45 +2,49 @@ from .core import (Page, add, section, intro, cols, card, feature, ul, img, medi
                    faq, page_hero, notice, steps, table, chips, stat)
 from .icons import icon
 
+# État réel de chaque module dans la version livrée d'ARCHIVA360 (tenu à jour avec le dépôt du produit, docs/conformite.md).
+# ok : disponible ; part : disponible en partie (la description dit ce qui manque) ; plan : prévu, pas encore livré.
 MODULES = [
-    ("Dashboard", "Vue générale : documents, dossiers, utilisateurs, stockage, workflows, demandes, alertes, conservation, activité, sécurité.", "mvp"),
-    ("Documents", "Le cœur de la GED : importer, déposer, prévisualiser, classer, déplacer, partager, versionner, verrouiller, archiver.", "mvp"),
-    ("Dossiers", "Arborescences par direction et service : Juridique, Finance, RH… avec héritage des droits.", "mvp"),
-    ("Numérisation", "Scan, import massif, OCR, contrôle qualité, indexation, détection des pages, séparation automatique.", "mvp"),
-    ("OCR + IA", "Lecture des documents et extraction des données : fournisseur, date, numéro, montant, TVA, devise.", "mvp"),
-    ("Recherche intelligente", "Plein texte, métadonnées, OCR, tags, dates, utilisateurs, départements, montants, types.", "mvp"),
-    ("Archive AI", "Assistant documentaire : résumer, comparer, trouver des obligations, détecter des doublons, construire une chronologie.", "v2"),
-    ("Workflow", "Circuits de validation par glisser-déposer : contrôle, responsable, juridique, direction, signature, archivage.", "v2"),
-    ("Courrier", "Courrier entrant, sortant et interne : enregistrement, affectation, traitement, réponse, archivage.", "v2"),
-    ("Signature électronique", "Créer, valider, signer, horodater, archiver, avec un prestataire de confiance.", "v2"),
-    ("Archive Vault", "Coffre-fort pour contrats, dossiers juridiques, données sensibles, décisions, propriété intellectuelle.", "v2"),
-    ("Records management", "Types de documents, plan de classement, règles, événements déclencheurs, durées, sort final, gel juridique.", "mvp"),
-    ("Retention Center", "Calcul automatique des échéances et décisions tracées : examiner, conserver, préserver, détruire.", "mvp"),
-    ("Archives physiques", "ARCHIVA ID et localisation de chaque boîte : site, bâtiment, salle, rayon, étagère.", "v2"),
-    ("QR code", "Chaque dossier, boîte, étagère ou archive a son QR code. L'archiviste scanne et obtient la fiche.", "mvp"),
-    ("Audit trail", "Traçabilité complète : qui, quoi, quand, depuis où, quelle action.", "mvp"),
-    ("Security Center", "Connexions, échecs, utilisateurs, permissions, téléchargements, anomalies, appareils, sessions.", "v2"),
-    ("Backup & Disaster Recovery", "Sauvegardes automatiques, réplication, copie hors site, tests de restauration, plan de reprise.", "mvp"),
-    ("Portail public", "Archives ouvertes : délibérations, archives historiques, documents autorisés à la consultation.", "v3"),
-    ("Administration", "Organisation, utilisateurs, rôles, permissions, stockage, règles, workflows, métadonnées, API, facturation.", "mvp"),
+    ("Tableau de bord", "Par profil : tâches à traiter, documents à signer, courrier, échéances, indicateurs et rapports.", "ok"),
+    ("Documents", "Le cœur de la GED : enregistrer, classer, versionner, réserver, relier, traiter en lot, avec une référence attribuée automatiquement.", "ok"),
+    ("Dossiers", "Plan de classement avec droits par dossier, dossiers d'affaire regroupés automatiquement, vues dynamiques.", "ok"),
+    ("Numérisation et capture", "Casiers de capture, dépôt en lot, dossiers surveillés, messagerie, séparation par intercalaires à code, photo depuis le téléphone.", "ok"),
+    ("OCR et extraction", "Lecture du texte en français, en anglais et en arabe ; reconnaissance du type de document et extraction de champs par des règles que vous paramétrez.", "ok"),
+    ("Recherche", "Plein texte et métadonnées, opérateurs ET, OU, SAUF, recherche avancée, recherches enregistrées, question posée avec vos mots.", "ok"),
+    ("Assistant documentaire", "Phrases clés d'un document, doublons, classement proposé, valeurs repérées dans le texte. Pas d'assistant conversationnel ni de comparaison de documents ; le résumé rédigé par un modèle de langage est une option, fermée par défaut.", "part"),
+    ("Circuits de validation", "Concepteur graphique de circuits, délais, relances, délégations, transfert de tâche, suivi.", "ok"),
+    ("Courrier", "Courrier arrivé, départ et interne : enregistrement, affectation, traitement, réponse, registres.", "ok"),
+    ("Parapheur et signature", "Parapheur, visa et signature simple avec spécimen ou tracé, signature en lot, code de vérification. La signature par certificat, avec un prestataire de confiance, n'est pas encore livrée.", "part"),
+    ("Coffre-fort", "Espace renforcé pour les contrats et les dossiers sensibles, avec chiffrement des fichiers. Aujourd'hui : niveaux de confidentialité et droits par dossier.", "plan"),
+    ("Records management", "Règles de conservation par type de document, point de départ, durée, sort final, gel juridique.", "ok"),
+    ("Calendrier de conservation", "Échéances calculées automatiquement ; élimination sur bordereau validé par deux personnes, versement, export SEDA.", "ok"),
+    ("Archives physiques", "Localisation des documents : site, salle, épi, travée, tablette, boîte. Pas encore d'étiquettes ni de récolement par code.", "part"),
+    ("Codes et QR codes", "QR code sur les intercalaires de numérisation et les fiches de signature papier. Pas encore sur les boîtes et les étagères.", "part"),
+    ("Journal d'audit", "Qui, quoi, quand, depuis où. Journal chaîné, qui ne peut être ni modifié ni effacé, et dont l'intégrité se vérifie à l'écran.", "ok"),
+    ("Sécurité", "Double authentification, connexion par annuaire ou connexion unique, filtrage des fichiers, état du serveur et alertes. Pas de suivi des appareils et des sessions.", "part"),
+    ("Sauvegarde et restauration", "Sauvegarde quotidienne, copie hors du serveur, essai de restauration. Pas de réplication ni de plan de reprise outillé.", "part"),
+    ("Modules métier et packs", "Contrats, factures, appels d'offres, instances et délibérations, scolarité, marchés publics, guichet : des packs installés d'un clic, que vous pouvez exporter et importer.", "ok"),
+    ("Application mobile", "S'installe depuis le navigateur sur Android et iPhone : tâches, parapheur, recherche, photo, notifications. Pas encore sur les stores.", "ok"),
+    ("Portail public", "Consultation ouverte d'archives et dépôt de demandes par les usagers. Aujourd'hui : seule la vérification publique d'un document signé, par son code.", "plan"),
+    ("Administration", "Instances isolées, organigramme, utilisateurs, profils et droits, paramétrage sans développement, API, SDK et serveur CMIS.", "ok"),
 ]
-BADGE = {"mvp": ('is-mvp', "Disponible au lancement"), "v2": ("is-v2", "Version 2"), "v3": ("is-v3", "Version 3")}
+BADGE = {"ok": ("is-mvp", "Disponible"), "part": ("is-v2", "Disponible en partie"), "plan": ("is-v3", "Prévu")}
 
 
 def build():
     arch = f'''<div class="archi">
 <div class="archi__row">
-<div class="archi__box"><h4>Capture</h4><ul><li>Scanner</li><li>OCR</li><li>E-mail</li><li>Mobile</li><li>API</li></ul></div>
-<div class="archi__box"><h4>Gestion</h4><ul><li>GED</li><li>Dossiers</li><li>Workflow</li><li>Recherche</li><li>Partage</li><li>Courrier</li></ul></div>
-<div class="archi__box"><h4>Archivage</h4><ul><li>SAE</li><li>Conservation</li><li>Cycle de vie</li><li>Preuve</li><li>Intégrité</li></ul></div></div>
-<div class="archi__box is-ai"><h4>Archive AI</h4><ul><li>OCR</li><li>Classification</li><li>Extraction</li><li>Recherche en langage naturel</li><li>Résumés</li><li>Doublons</li><li>Transcription</li></ul></div>
-<div class="archi__box is-vault"><h4>Archive Vault</h4><ul><li>Sécurité</li><li>Sauvegarde</li><li>Audit</li><li>Chiffrement</li><li>Réplication</li><li>Reprise d'activité</li></ul></div></div>'''
+<div class="archi__box"><h4>Capture</h4><ul><li>Dépôt en lot</li><li>OCR</li><li>E-mail</li><li>Mobile</li><li>API</li></ul></div>
+<div class="archi__box"><h4>Gestion</h4><ul><li>GED</li><li>Dossiers</li><li>Circuits</li><li>Recherche</li><li>Parapheur</li><li>Courrier</li></ul></div>
+<div class="archi__box"><h4>Archivage</h4><ul><li>Conservation</li><li>Cycle de vie</li><li>Élimination</li><li>Versement</li><li>Intégrité</li></ul></div></div>
+<div class="archi__box is-ai"><h4>Assistant documentaire</h4><ul><li>OCR</li><li>Classement proposé</li><li>Extraction</li><li>Recherche avec vos mots</li><li>Phrases clés</li><li>Doublons</li></ul></div>
+<div class="archi__box is-vault"><h4>Sécurité et preuve</h4><ul><li>Droits</li><li>Double authentification</li><li>Journal d'audit</li><li>Empreintes</li><li>Sauvegarde</li><li>Restauration</li></ul></div></div>'''
 
     features = [
-        ("archiva360-document-ocr.webp", "Capture", "Le papier devient une information exploitable", "Scannez, importez ou photographiez. ARCHIVA360 reconnaît le texte, identifie le type de document, extrait les données clés et propose un classement. Vous validez.", ["OCR en français et en anglais", "Extraction : dates, montants, parties, numéros", "Séparation automatique des lots", "Capture e-mail, mobile et API"], "solutions/capture-numerisation/"),
-        ("archiva360-recherche-intelligente.webp", "Recherche", "Retrouver un document en quelques secondes", "« Contrats de construction signés en 2024 », « Factures supérieures à 5 millions FCFA », « Tous les dossiers concernant le projet X ». La recherche comprend la question et ne montre que ce que vous avez le droit de voir.", ["Plein texte, OCR et métadonnées", "Filtres par service, période, montant, type", "Recherche dans les boîtes physiques", "Résultats en moins d'une seconde"], "solutions/ged/"),
-        ("archiva360-retention-center.webp", "Archivage", "Chaque document a une durée de vie maîtrisée", "Les règles de conservation définies avec votre archiviste s'appliquent automatiquement. Le Retention Center affiche les échéances ; les décisions restent humaines et tracées.", ["Plan de classement et règles de conservation", "Échéances calculées automatiquement", "Gel juridique", "Empreinte SHA-256 et horodatage"], "solutions/sae/"),
-        ("archiva360-compliance-center.webp", "Pilotage", "Savoir où vous en êtes, à tout moment", "Le Compliance Center signale les documents sans métadonnées, les droits excessifs, les échéances et les sauvegardes non vérifiées. Le Security Center surveille les connexions et les anomalies.", ["Score de conformité par organisation", "Alertes et plans d'action", "Rapports pour la direction et les auditeurs", "Journal d'audit exportable"], "solutions/securite/"),
+        ("archiva360-document-ocr.webp", "Capture", "Le papier devient une information exploitable", "Déposez, importez ou photographiez. ARCHIVA360 lit le texte, reconnaît le type de document d'après vos règles, extrait les champs que vous avez définis et propose un classement. Vous validez.", ["OCR en français, en anglais et en arabe", "Extraction par règles : dates, montants, numéros", "Séparation des lots par intercalaires à code", "Capture par dépôt, dossier surveillé, e-mail, téléphone et API"], "solutions/capture-numerisation/"),
+        ("archiva360-recherche-intelligente.webp", "Recherche", "Retrouver un document sans connaître son classement", "« Factures de plus de 5 millions reçues en mars 2026 » : la phrase devient des critères de recherche, que la page vous montre. La recherche ne porte que sur ce que vous avez le droit de voir.", ["Plein texte et métadonnées", "Filtres par type, dossier, période, montant, état", "Recherches enregistrées et historique", "Opérateurs ET, OU, SAUF"], "solutions/ged/"),
+        ("archiva360-retention-center.webp", "Archivage", "Chaque document a une durée de vie maîtrisée", "Les règles de conservation définies avec votre archiviste s'appliquent automatiquement. Le calendrier affiche les échéances ; les décisions restent humaines et tracées.", ["Règles de conservation par type de document", "Échéances calculées automatiquement", "Gel juridique", "Élimination validée par deux personnes, empreinte SHA-256"], "solutions/sae/"),
+        ("archiva360-compliance-center.webp", "Pilotage", "Savoir où vous en êtes, à tout moment", "Tableaux de bord par profil, échéances et alertes, rapports que l'administrateur conçoit lui-même. L'état du serveur signale un service arrêté, un disque presque plein ou une sauvegarde trop ancienne.", ["Tableaux de bord et rapports paramétrables", "Alertes d'échéance et récapitulatif périodique", "État du serveur et anomalies par e-mail", "Journal d'audit vérifiable"], "solutions/securite/"),
     ]
     feat_html = ""
     for i, (shot, eb, h, p, li, link) in enumerate(features):
@@ -52,9 +56,9 @@ def build():
         card("ARCHIVA360 Cloud", "Pour les PME, associations, cabinets, petites administrations et établissements scolaires. 100 % en ligne, prêt en quelques jours.", "cloud",
              extra=ul(["Abonnement mensuel", "Mises à jour incluses", "Hébergement et sauvegardes gérés par ADA"])),
         card("ARCHIVA360 Enterprise", "Pour les banques, assurances, grands groupes, industries et universités.", "briefcase",
-             extra=ul(["API et SSO", "Intégration ERP, CRM, SAP, Microsoft 365", "Workflows complexes", "Stockage privé, haute disponibilité"])),
+             extra=ul(["API, SDK et serveur CMIS", "Annuaire LDAP et connexion unique (OpenID Connect)", "Circuits complexes", "Installation dans votre infrastructure"])),
         card("ARCHIVA360 Government", "Pour les ministères, mairies, collectivités, établissements publics et agences.", "landmark",
-             extra=ul(["Cloud souverain, privé, sur site ou hybride", "Sécurité renforcée", "Archivage réglementaire", "Portail citoyen"])), n=3)
+             extra=ul(["Installation sur site ou hébergement privé", "Double authentification, journal d'audit vérifiable", "Conservation, élimination, export SEDA", "Packs : instances et délibérations, marchés publics, guichet"])), n=3)
 
     add(Page(
         "archiva360", "ARCHIVA360 — la plateforme",
@@ -67,16 +71,16 @@ def build():
                        media=img("archiva360-tableau-de-bord.webp", "Tableau de bord ARCHIVA360", frame=True, lazy=False)),
         body=section(feat_html)
         + section('<div class="wp-block-columns cols-2 gap-lg is-vertically-aligned-center" style="--cols:2"><div class="wp-block-column">'
-                  + intro("Une architecture, cinq briques", "Capture, gestion et archivage s'appuient sur deux couches communes : l'intelligence artificielle, qui lit et classe, et le coffre-fort, qui sécurise et prouve.", "Architecture")
-                  + ul(["Multi-organisations : chaque organisation dispose d'un espace strictement isolé", "Tenant dédié pour les clients les plus sensibles", "Français et anglais, puis portugais et arabe", "Packs pays : règles, métadonnées, durées et connecteurs adaptés"])
+                  + intro("Une architecture, cinq briques", "Capture, gestion et archivage s'appuient sur deux couches communes : l'assistant documentaire, qui lit et propose, et la sécurité, qui protège et prouve.", "Architecture")
+                  + ul(["Multi-organisations : chaque organisation dispose d'un espace strictement isolé", "Installation dédiée possible, dans votre propre infrastructure", "Interface en français et en anglais", "Packs métier : types de documents, circuits et règles prêts à installer, que vous adaptez"])
                   + f'</div><div class="wp-block-column">{arch}</div></div>', "navy")
         + section(intro("Trois éditions", "Le même cœur logiciel, trois façons de le déployer.", "Éditions", center=True) + editions
                   + buttons(btn("Comparer les offres", "~/archiva360/offres-et-tarifs/"), center=True).replace('class="wp-block-buttons', 'class="wp-block-buttons mt-l'), "mist")
         + section('<div class="wp-block-columns cols-4" style="--cols:4">'
-                  + "".join(f'<div class="wp-block-column">{stat(v, l)}</div>' for v, l in [("20", "modules fonctionnels"), ("3", "éditions : Cloud, Enterprise, Government"), ("4", "modes de déploiement"), ("2", "langues au lancement : français, anglais")])
+                  + "".join(f'<div class="wp-block-column">{stat(v, l)}</div>' for v, l in [(str(len(MODULES)), "modules, dont " + str(sum(1 for m in MODULES if m[2] == "ok")) + " disponibles en entier"), ("7", "packs métier installables d'un clic"), ("3", "éditions : Cloud, Enterprise, Government"), ("2", "langues : français, anglais")])
                   + "</div>", "white", "is-compact")
         + section(media_text(img("archiva-go-mobile.webp", "Application ARCHIVA GO", 420, 860, cls="is-mobile"),
-                             f'<span class="eyebrow">Mobile</span><h2>ARCHIVA GO, vos archives dans la poche</h2><p class="lead">Scanner un document, retrouver un contrat, valider une étape de workflow ou vérifier une boîte d\'archives avec son QR code, depuis Android ou iPhone, en l\'installant directement depuis le navigateur.</p>{ul(["Scanner et photographier avec OCR", "Consulter, approuver, signer via intégration", "Notifications et suivi des demandes d’accès", "Scan des QR codes des boîtes"])}<a class="more-link" href="~/archiva360/archiva-go/">Découvrir ARCHIVA GO {icon("arrow-right")}</a>'), "mist")
+                             f'<span class="eyebrow">Mobile</span><h2>ARCHIVA GO, vos archives dans la poche</h2><p class="lead">Traiter une tâche, signer au doigt, retrouver un document ou photographier une pièce, depuis Android ou iPhone, en installant l\'application directement depuis le navigateur.</p>{ul(["Tâches : approuver, refuser, transférer", "Parapheur : signer au doigt", "Recherche et consultation", "Photo d’un document vers la capture, notifications"])}<a class="more-link" href="~/archiva360/archiva-go/">Découvrir ARCHIVA GO {icon("arrow-right")}</a>'), "mist")
         + section(cta_band("Voyez ARCHIVA360 avec vos propres documents", "Nous préparons une démonstration sur un échantillon de vos documents : vous jugez sur pièces.",
                            btn("Demander une démonstration", "~/archiva360/demo/", "white"))),
         nav="archiva360"))
@@ -85,25 +89,26 @@ def build():
     mods = "".join(
         f'<div class="module" id="module-{i+1:02d}"><span class="module__num">MODULE {i+1:02d}</span><h3>{t}</h3><p>{d}</p><span class="badge {BADGE[v][0]}">{BADGE[v][1]}</span></div>'
         for i, (t, d, v) in enumerate(MODULES))
-    roles = [("Super Admin", "Gère toute la plateforme."), ("Organisation Admin", "Gère son organisation."), ("Archiviste", "Gère les archives."),
-             ("Records Manager", "Gère les règles de conservation."), ("Document Manager", "Gère les documents."), ("Direction", "Valide et consulte."),
-             ("Employé", "Accès métier."), ("Auditeur", "Accès contrôlé, en lecture."), ("Utilisateur externe", "Accès limité et temporaire."), ("Public", "Accès aux archives ouvertes.")]
-    meta = ["Document ID", "Organization ID", "Title", "Document Type", "Author", "Creation Date", "Capture Date", "Archive Date", "Department", "Owner",
-            "Classification", "Security Level", "Retention Rule", "Retention Start", "Retention End", "Version", "File Format", "File Size", "Checksum",
-            "OCR Status", "Digital Signature", "Timestamp", "Physical Location", "Digital Location", "Access Policy", "Created By", "Created At", "Updated At"]
+    roles = [("Administrateur de plateforme", "Crée les instances et surveille le serveur. Ne voit pas le contenu des instances."), ("Administrateur fonctionnel", "Paramètre son instance : types, circuits, règles, profils."),
+             ("Administrateur technique", "Gère les utilisateurs, la connexion et le journal de son instance."), ("Archiviste", "Classe, capture et paramètre les documents."),
+             ("Records manager", "Gère les règles de conservation, les éliminations et les versements."), ("Bureau d'ordre", "Enregistre et distribue le courrier."),
+             ("Signataire", "Vise et signe au parapheur."), ("Agent", "Crée, traite et consulte selon ses droits."), ("Profils sur mesure", "Vous composez vos propres profils, action par action.")]
+    meta = ["Référence", "Titre", "Type de document", "Auteur", "Date d'enregistrement", "Entité propriétaire", "Dossier de classement", "Niveau de confidentialité", "État",
+            "Mots-clés", "Version", "Fichier", "Taille", "Empreinte SHA-256", "Texte lu (OCR)", "Règle de conservation", "Échéance", "Sort final", "Emplacement physique",
+            "Signatures", "Champs propres au type de document"]
     add(Page(
-        "archiva360/modules", "Les 20 modules d'ARCHIVA360",
-        description="Dashboard, documents, numérisation, OCR et IA, recherche, workflow, courrier, signature, coffre-fort, records management, archives physiques, audit, sécurité, portail public : les 20 modules d'ARCHIVA360.",
-        hero=page_hero("Les 20 modules d'ARCHIVA360", "Une plateforme modulaire : commencez par l'essentiel, activez les modules avancés quand votre organisation est prête.",
+        "archiva360/modules", "Les modules d'ARCHIVA360",
+        description="Documents, capture, recherche, circuits, courrier, parapheur, conservation, modules métier, application mobile : les modules d'ARCHIVA360, avec pour chacun ce qui est disponible aujourd'hui.",
+        hero=page_hero("Les modules d'ARCHIVA360", "Pour chaque module, nous disons ce qui est disponible aujourd'hui, ce qui ne l'est qu'en partie, et ce qui est prévu.",
                        [("ARCHIVA360", "archiva360/"), ("Modules", None)], "Fonctionnalités"),
-        body=section(intro("Tous les modules", "Les modules marqués « Disponible au lancement » composent le socle livré en premier. Les autres arrivent avec les versions 2 et 3 de la plateforme.", split=True)
+        body=section(intro("Tous les modules", "« Disponible » : livré et vérifié par des essais automatiques. « Disponible en partie » : la description dit ce qui manque. « Prévu » : pas encore livré.", split=True)
                      + f'<div class="module-grid">{mods}</div>')
         + section('<div class="wp-block-columns cols-2 gap-lg" style="--cols:2"><div class="wp-block-column">'
-                  + intro("Des rôles et des droits précis", "Chaque personne voit et fait uniquement ce que son rôle autorise. Les rôles se combinent avec des droits par dossier, par série et par niveau de confidentialité.", "Utilisateurs")
+                  + intro("Des profils et des droits précis", "Chaque personne voit et fait uniquement ce que ses profils autorisent. Les profils se cumulent et se combinent avec des droits par dossier et par niveau de confidentialité.", "Utilisateurs")
                   + '</div><div class="wp-block-column">'
-                  + table(["Rôle", "Périmètre"], roles, "is-style-stripes") + "</div></div>", "mist")
-        + section(intro("Les métadonnées de chaque document", "Au minimum, chaque document porte ces informations. Elles rendent la recherche fiable et la preuve possible.", "Données")
-                  + chips(meta) + notice("Chaque document reçoit une empreinte cryptographique (par exemple SHA-256). Si le fichier est modifié, l'empreinte actuelle ne correspond plus à l'empreinte d'origine et la plateforme signale l'altération."))
+                  + table(["Profil", "Périmètre"], roles, "is-style-stripes") + "</div></div>", "mist")
+        + section(intro("Les informations de chaque document", "Chaque document porte ces informations. Vous y ajoutez les champs propres à chaque type de document, sans développement.", "Données")
+                  + chips(meta) + notice("Chaque fichier reçoit une empreinte SHA-256 à son dépôt. Si le fichier est modifié, son empreinte ne correspond plus à celle d'origine : le contrôle d'intégrité le signale."))
         + section('<div class="wp-block-columns cols-2 gap-lg is-vertically-aligned-center" style="--cols:2"><div class="wp-block-column">'
                   + intro("Essayez : la preuve d'intégrité", "Modifiez le texte ci-contre, même d'une seule lettre : l'empreinte change entièrement. C'est ainsi qu'ARCHIVA360 détecte toute altération d'une archive.", "Démonstration")
                   + '</div><div class="wp-block-column"><div class="hash-demo"><label for="hash-input">Contenu du document</label>'
@@ -113,73 +118,82 @@ def build():
                            btn("Parler à un expert", "~/contact/?sujet=demo", "white"))),
         nav="archiva360"))
 
-    # ARCHIVA AI
-    subs = [("AI OCR", "Lecture du texte", "file"), ("AI Classify", "Classement automatique", "folder"), ("AI Search", "Recherche en langage naturel", "search"),
-            ("AI Extract", "Extraction de données", "database"), ("AI Summarize", "Résumés", "files"), ("AI Compare", "Comparaison de versions", "layers"),
-            ("AI Assist", "Assistant conversationnel", "sparkles"), ("AI Duplicate", "Détection des doublons", "blocks"), ("AI Metadata", "Métadonnées suggérées", "workflow"),
-            ("AI Transcribe", "Transcription audio et vidéo", "play")]
+    # Assistant documentaire (adresse conservée : archiva360/archiva-ai)
+    subs = [("Lecture du texte", "OCR en français, en anglais et en arabe. <b>Disponible.</b>", "file"),
+            ("Classement proposé", "Un dossier et des mots-clés, d'après les documents voisins. <b>Disponible.</b>", "folder"),
+            ("Recherche avec vos mots", "La phrase devient des critères de recherche, que la page vous montre. <b>Disponible.</b>", "search"),
+            ("Valeurs repérées", "Dates, montants, e-mails et téléphones trouvés pour les champs vides. <b>Disponible.</b>", "database"),
+            ("Phrases clés", "Les phrases du document qui portent le plus ses mots marquants. <b>Disponible.</b>", "files"),
+            ("Doublons", "Même fichier, ou contenu presque identique. <b>Disponible.</b>", "blocks"),
+            ("Résumé rédigé", "Par un modèle de langage, installé chez vous ou extérieur. <b>En option, fermée par défaut.</b>", "sparkles"),
+            ("Comparaison de versions", "Ce qui a changé entre deux documents. <b>Prévu.</b>", "layers"),
+            ("Assistant conversationnel", "Poser des questions sur un fonds. <b>Prévu.</b>", "workflow"),
+            ("Transcription audio et vidéo", "<b>Prévu.</b>", "play")]
+    examples = ul(["« Les factures de plus de 10 millions reçues en mars 2026 »", "« Les procès-verbaux de cette année sur le budget »",
+                   "« Les contrats périmés de l’année dernière »", "« Les documents enregistrés depuis septembre »"], "dash")
     add(Page(
-        "archiva360/archiva-ai", "ARCHIVA AI — l'assistant documentaire",
-        description="ARCHIVA AI lit, classe, extrait, résume et compare vos documents. L'IA assiste, elle ne décide pas : destruction, classement définitif et droits restent humains.",
-        hero=page_hero("ARCHIVA AI : l'intelligence au service de l'archiviste", "Des heures de saisie et de recherche en moins, sans jamais perdre le contrôle de vos archives.",
-                       [("ARCHIVA360", "archiva360/"), ("ARCHIVA AI", None)], "Intelligence artificielle",
+        "archiva360/archiva-ai", "L'assistant documentaire d'ARCHIVA360",
+        description="L'assistant documentaire d'ARCHIVA360 lit, propose un classement, repère des valeurs et signale les doublons. Tout est calculé sur votre serveur ; il propose, vous décidez.",
+        hero=page_hero("Un assistant qui propose, un archiviste qui décide", "Moins de saisie et de recherche, sans jamais perdre le contrôle de vos archives, et sans qu'aucun document ne quitte votre serveur.",
+                       [("ARCHIVA360", "archiva360/"), ("Assistant documentaire", None)], "Assistance documentaire",
                        buttons(btn("Voir une démonstration", "~/archiva360/demo/", "white")),
-                       media=img("archiva360-archiva-ai.webp", "Assistant ARCHIVA AI", frame=True, lazy=False)),
-        body=section(intro("Dix fonctions, une seule identité", "ARCHIVA AI regroupe toutes les capacités d'intelligence artificielle de la plateforme.", "Sous-modules")
-                     + cols(*[card(t, d, ic) for t, d, ic in subs], n=5, cls="gap-sm"))
-        + section(media_text(img("archiva360-recherche-intelligente.webp", "Recherche intelligente", frame=True),
-                             f'<span class="eyebrow">Exemples</span><h2>Posez la question comme à un collègue</h2>{ul(["« Trouve-moi tous les contrats fournisseurs de 2022 »", "« Toutes les factures supérieures à 10 millions FCFA »", "« Tous les dossiers du personnel arrivant à échéance en 2027 »", "« Tous les documents concernant le projet autoroute Abidjan–Lagos »", "« Compare ces deux contrats » · « Trouve les doublons »"], "dash")}'), "mist")
+                       media=img("archiva360-archiva-ai.webp", "Assistant documentaire ARCHIVA360", frame=True, lazy=False)),
+        body=section(intro("Ce que fait l'assistant aujourd'hui", "Six fonctions sont disponibles. Elles reposent sur des calculs faits sur le texte de vos documents, pas sur un modèle de langage : c'est ce qui permet de tout faire tourner chez vous.", "Fonctions")
+                     + cols(*[card(t, d, ic) for t, d, ic in subs], n=5, cls="gap-sm")
+                     + notice("Nous préférons le dire clairement : l'assistant n'est pas une intelligence artificielle générative. Il ne rédige pas, ne converse pas et ne compare pas encore des documents. Le résumé rédigé est la seule fonction qui fait appel à un modèle de langage, et elle reste fermée tant que vous ne l'ouvrez pas."))
+        + section(media_text(img("archiva360-recherche-intelligente.webp", "Recherche avec vos mots", frame=True),
+                             '<span class="eyebrow">Exemples</span><h2>Demandez avec vos mots</h2>' + examples
+                             + "<p>La page affiche toujours ce qu'elle a compris : type de document, période, montant, mots cherchés. Ce qu'elle n'a pas compris reste cherché en plein texte.</p>"), "mist")
         + section('<div class="wp-block-columns cols-2 gap-lg" style="--cols:2"><div class="wp-block-column">'
-                  + intro("Nos garde-fous", "Une IA utile dans l'archivage est une IA encadrée.", "Gouvernance")
+                  + intro("Nos garde-fous", "Une assistance utile dans l'archivage est une assistance encadrée.", "Gouvernance")
                   + '</div><div class="wp-block-column">'
-                  + ul(["<strong>L'IA assiste, elle ne décide pas</strong> : ni destruction, ni classement définitif, ni droits d'accès sans validation humaine.",
-                        "<strong>Respect des droits</strong> : l'assistant ne voit que les documents accessibles à l'utilisateur qui l'interroge.",
-                        "<strong>Sources citées</strong> : chaque réponse renvoie aux documents utilisés.",
-                        "<strong>Traçabilité</strong> : les propositions de l'IA et leur validation sont inscrites dans l'audit trail.",
-                        "<strong>Confidentialité</strong> : vos documents ne servent pas à entraîner des modèles partagés."])
+                  + ul(["<strong>L'assistant propose, il ne décide pas</strong> : aucun classement, aucune valeur n'est enregistré sans que vous l'acceptiez.",
+                        "<strong>Respect des droits</strong> : un document n'est comparé qu'à ceux que vous avez le droit de voir.",
+                        "<strong>Rien ne sort du serveur</strong> : tout est calculé sur place, sans service extérieur.",
+                        "<strong>Traçabilité</strong> : chaque proposition acceptée est inscrite au journal d'audit.",
+                        "<strong>Résumé rédigé</strong> : il demande deux accords, et un document confidentiel n'est jamais envoyé à un service extérieur."])
                   + "</div></div>", "navy")
-        + section(cta_band("Testez ARCHIVA AI sur vos documents", "Envoyez-nous un lot d'exemple : nous vous montrons ce que l'IA en extrait.", btn("Organiser un test", "~/contact/?sujet=demo", "white"))),
+        + section(cta_band("Voyez l'assistant sur vos documents", "Envoyez-nous un lot d'exemple : nous vous montrons ce qu'il en tire, et ce qu'il n'en tire pas.", btn("Organiser un essai", "~/contact/?sujet=demo", "white"))),
         nav="archiva360"))
 
     # ARCHIVA GO
     add(Page(
         "archiva360/archiva-go", "ARCHIVA GO — l'application mobile",
-        description="ARCHIVA GO, l'application mobile d'ARCHIVA360 : installable dès aujourd'hui depuis le navigateur sur Android et iPhone, sans passer par un store.",
-        hero=page_hero("ARCHIVA GO, l'archive dans votre poche", "L'application mobile d'ARCHIVA360 s'installe dès aujourd'hui depuis votre navigateur, sur Android comme sur iPhone : gratuite, sans store, toujours à jour.",
+        description="ARCHIVA GO, l'application mobile d'ARCHIVA360 : elle s'installe depuis le navigateur sur Android et iPhone, sans passer par un store.",
+        hero=page_hero("ARCHIVA GO, l'archive dans votre poche", "L'application mobile d'ARCHIVA360 s'installe depuis le navigateur, sur Android comme sur iPhone, à l'adresse ARCHIVA360 de votre organisation : sans store, toujours à jour.",
                        [("ARCHIVA360", "archiva360/"), ("ARCHIVA GO", None)], "Application mobile",
-                       buttons(btn("Ouvrir et installer l'application", "~/archiva360/connexion/", "white"),
+                       buttons(btn("Demander une démonstration", "~/archiva360/demo/", "white"),
                                btn("Essayer la démo", "~/archiva360/demo-interactive/", "outline")),
                        media=img("archiva-go-mobile.webp", "Application ARCHIVA GO", 420, 860, cls="is-mobile", lazy=False)),
-        body=section(intro("Installer en 30 secondes", "Ouvrez la page de connexion ARCHIVA360 sur votre téléphone, puis ajoutez-la à votre écran d'accueil. L'icône ARCHIVA360 apparaît et l'application s'ouvre en plein écran.", "Installation")
+        body=section(intro("Installer en 30 secondes", "Ouvrez sur votre téléphone l'adresse ARCHIVA360 que votre organisation vous a donnée, connectez-vous, puis ajoutez l'application à votre écran d'accueil. Elle s'ouvre ensuite en plein écran.", "Installation")
                      + cols('<h3>Sur Android (Chrome)</h3>' + steps([
-                                ("Ouvrez la page de connexion", "Rendez-vous sur la page « Connexion à ARCHIVA360 » depuis Chrome."),
-                                ("Touchez « Installer l'application »", "Le bouton apparaît sous le formulaire. À défaut : menu ⋮, puis « Installer l'application » ou « Ajouter à l'écran d'accueil »."),
-                                ("Confirmez", "ARCHIVA360 rejoint vos applications, avec son icône.")]),
+                                ("Connectez-vous", "Ouvrez l'adresse ARCHIVA360 de votre organisation dans Chrome."),
+                                ("Touchez « Installer »", "Le bouton apparaît sur l'accueil. À défaut : menu ⋮, puis « Installer l'application » ou « Ajouter à l'écran d'accueil »."),
+                                ("Autorisez les notifications", "Dans l'application, puis dans les réglages du téléphone pour Chrome.")]),
                             '<h3>Sur iPhone et iPad (Safari)</h3>' + steps([
-                                ("Ouvrez la page dans Safari", "L'installation sur iPhone passe obligatoirement par Safari."),
-                                ("Touchez « Partager »", "Le carré avec une flèche vers le haut, en bas de l'écran."),
-                                ("Choisissez « Sur l'écran d'accueil »", "Puis « Ajouter » : l'icône ARCHIVA360 apparaît sur votre écran d'accueil.")]), n=2, cls="gap-lg")
-                     + buttons(btn("Ouvrir la page de connexion", "~/archiva360/connexion/")))
-        + section(intro("Ce que vous pouvez faire", "", "Fonctions") + cols(*[feature(t, d, ic) for t, d, ic in [
-            ("Se connecter et gérer son compte", "Connexion sécurisée, mot de passe oublié, profil. <b>Disponible.</b>", "key"),
-            ("Gérer les utilisateurs et les rôles", "Inviter, attribuer un rôle, retirer un accès, depuis le téléphone. <b>Disponible.</b>", "users"),
-            ("Scanner", "Photographier un document : OCR et métadonnées proposées. <b>Disponible dans la démo.</b>", "scan"),
-            ("Rechercher et consulter", "La recherche en langage naturel d'ARCHIVA360. <b>Disponible dans la démo.</b>", "search"),
-            ("Scanner un QR code", "Identifier une boîte ou un dossier physique et ouvrir sa fiche. <b>À venir.</b>", "qr"),
-            ("Approuver", "Valider une étape de workflow en un geste. <b>À venir.</b>", "check-circle"),
-            ("Signer", "Signature électronique via le prestataire intégré. <b>À venir.</b>", "pen"),
-            ("Notifications", "Être prévenu des tâches, échéances et demandes. <b>À venir.</b>", "inbox"),
-            ("Travail hors connexion", "Les écrans s'ouvrent sans réseau ; l'envoi reprend au retour de la connexion. <b>Disponible pour les écrans, à venir pour l'envoi.</b>", "cloud")]], n=3, cls="gap-lg"), "mist")
-        + section(notice("Versions Google Play et App Store : en préparation. L'application installable depuis le navigateur offre déjà les mêmes écrans et se met à jour automatiquement, sans téléchargement.", ""), "white", "is-compact"),
+                                ("Connectez-vous dans Safari", "L'installation sur iPhone passe obligatoirement par Safari."),
+                                ("Touchez « Partager »", "Le carré avec une flèche vers le haut. Faites défiler le panneau jusqu'à « Sur l'écran d'accueil », puis « Ajouter »."),
+                                ("Ouvrez l'application depuis son icône", "C'est seulement là que l'iPhone permet d'activer les notifications.")]), n=2, cls="gap-lg"))
+        + section(intro("Ce que vous pouvez faire", "Ces fonctions ont été essayées sur un téléphone Android et sur un iPhone.", "Fonctions") + cols(*[feature(t, d, ic) for t, d, ic in [
+            ("Voir ce qui vous attend", "Tâches, documents à signer, courrier à traiter, notifications. <b>Disponible.</b>", "inbox"),
+            ("Traiter et transférer une tâche", "Approuver, refuser, ou confier la tâche à un collègue. <b>Disponible.</b>", "check-circle"),
+            ("Signer au doigt", "Signature simple au parapheur, confirmée par votre mot de passe. <b>Disponible.</b>", "pen"),
+            ("Rechercher et consulter", "La recherche d'ARCHIVA360, et l'ouverture des documents. <b>Disponible.</b>", "search"),
+            ("Photographier un document", "La photo part dans un casier de capture, où son texte est lu. <b>Disponible.</b>", "scan"),
+            ("Recevoir des notifications", "Sur l'écran verrouillé ; les toucher ouvre le document. <b>Disponible.</b>", "key"),
+            ("Scanner un QR code", "Identifier une boîte ou un dossier physique et ouvrir sa fiche. <b>Prévu.</b>", "qr"),
+            ("Travailler hors connexion", "Par choix de confidentialité, aucun document n'est gardé sur le téléphone : sans réseau, l'application affiche « hors connexion ». <b>Non disponible.</b>", "cloud"),
+            ("Paramétrer", "Le paramétrage (types, circuits, règles) se fait sur ordinateur.", "users")]], n=3, cls="gap-lg"), "mist")
+        + section(notice("L'application n'est pas publiée sur Google Play ni sur l'App Store. Elle s'installe depuis le navigateur et se met à jour toute seule. Un téléphone perdu ne contient aucun document : il suffit de changer le mot de passe du compte.", ""), "white", "is-compact"),
         nav="archiva360"))
 
     # Offres et tarifs
     plans = [
-        ("Start", "Petites structures", "25 000", "FCFA / mois", False, ["5 utilisateurs", "Stockage limité", "GED et recherche", "OCR", "Sauvegarde", "Support"]),
-        ("Business", "PME", "75 000", "FCFA / mois", True, ["20 utilisateurs", "Workflows", "OCR avancé", "Audit trail", "API", "Règles de conservation", "Application mobile"]),
-        ("Professional", "Organisations en croissance", "200 000", "FCFA / mois", False, ["Utilisateurs selon besoin", "Records management complet", "Archives physiques et QR", "Coffre-fort", "Formation incluse"]),
-        ("Enterprise", "Grands groupes", "Sur devis", "", False, ["Utilisateurs illimités selon contrat", "SSO, API, ERP", "Workflows avancés", "Stockage dédié", "SLA", "Audit"]),
-        ("Government", "Administrations", "Sur devis", "", False, ["Infrastructure dédiée", "Sur site ou cloud privé", "Sécurité renforcée", "Intégration SI", "Portail public"]),
+        ("Start", "Petites structures", "25 000", "FCFA / mois", False, ["5 utilisateurs", "Stockage limité", "Documents et recherche", "OCR", "Sauvegarde", "Support"]),
+        ("Business", "PME", "75 000", "FCFA / mois", True, ["20 utilisateurs", "Circuits de validation", "Courrier et parapheur", "Journal d'audit", "API", "Règles de conservation", "Application mobile"]),
+        ("Professional", "Organisations en croissance", "200 000", "FCFA / mois", False, ["Utilisateurs selon besoin", "Records management complet", "Localisation des archives physiques", "Modules métier et packs", "Formation incluse"]),
+        ("Enterprise", "Grands groupes", "Sur devis", "", False, ["Utilisateurs illimités selon contrat", "Annuaire, connexion unique, API, CMIS", "Circuits avancés", "Installation dédiée", "Engagements de service au contrat"]),
+        ("Government", "Administrations", "Sur devis", "", False, ["Infrastructure dédiée", "Sur site ou hébergement privé", "Double authentification", "Intégration au système d'information", "Packs secteur public"]),
     ]
     pt = [
         f'<div class="pricing-table{" is-featured" if f else ""}">{"<span class=pricing-table__badge>Le plus choisi</span>" if f else ""}<h3>ARCHIVA {n}</h3><p class="pricing-table__for">{w}</p>'
@@ -222,7 +236,7 @@ def build():
                          ("La préparation", "Vous nous confiez quelques documents anonymisés ; nous les chargeons dans un espace de démonstration."),
                          ("La démonstration", "Capture, recherche, classement, conservation et audit sur vos propres exemples."),
                          ("La proposition", "Une proposition de périmètre et de budget, sans engagement.")]) + "</ol>"
-                     + '<div class="card is-flat mt-l"><h3>Pas le temps d\'attendre ?</h3><p>La démo interactive fonctionne tout de suite dans votre navigateur : import de documents, OCR, recherche, empreintes, conservation, archives physiques, audit trail.</p>' + btn("Ouvrir la démo interactive", "~/archiva360/demo-interactive/", small=True) + '</div>'
+                     + '<div class="card is-flat mt-l"><h3>Pas le temps d\'attendre ?</h3><p>La démo interactive fonctionne tout de suite dans votre navigateur. C\'est une maquette qui tourne sur votre poste, avec vos propres fichiers : elle donne une idée de l\'interface, mais ce n\'est pas le produit complet.</p>' + btn("Ouvrir la démo interactive", "~/archiva360/demo-interactive/", small=True) + '</div>'
                      + '</div><div class="wp-block-column">' + _form("demo") + "</div></div>"),
         nav="archiva360"))
 
