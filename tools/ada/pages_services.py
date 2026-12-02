@@ -26,7 +26,7 @@ def build():
                   + cols(card("Consulting", "Audit documentaire, plan de classement, politique d'archivage, conseil, conformité.", "compass", flat=True),
                          card("Digitalisation", "Numérisation, OCR, indexation, classement, migration.", "scan", flat=True),
                          card("Software", "La plateforme ARCHIVA360 et ses applications.", "blocks", flat=True),
-                         card("Trust & Preservation", "Archivage électronique, conservation longue durée, sécurité, signature, horodatage, intégrité, sauvegarde, reprise d'activité.", "shield", flat=True), n=2, cls="gap-sm")
+                         card("Trust & Preservation", "Archivage électronique, conservation longue durée, sécurité, signature, intégrité, sauvegarde, reprise d'activité.", "shield", flat=True), n=2, cls="gap-sm")
                   + "</div></div>", "mist"),
         nav="services"))
 
@@ -88,7 +88,7 @@ def build():
                   + '<p class="has-muted-color">Aujourd\'hui, seul le centre d\'Abidjan est ouvert. Les autres implantations suivront notre développement dans la sous-région.</p>', "mist")
         + section('<div class="wp-block-columns cols-2 gap-lg" style="--cols:2"><div class="wp-block-column">' + intro("Questions fréquentes", "", "FAQ") + '</div><div class="wp-block-column">'
                   + faq([("Mes documents quittent-ils mes locaux ?", "Vous choisissez : traitement dans notre centre d'Abidjan avec transport sécurisé et bordereaux, ou intervention de nos équipes sur site pour les fonds sensibles."),
-                         ("Que deviennent les originaux ?", "Ils vous sont restitués, reconditionnés et étiquetés avec leur QR code. Leur éventuelle destruction ne se fait qu'avec votre accord écrit et dans le respect des règles applicables."),
+                         ("Que deviennent les originaux ?", "Ils vous sont restitués, reconditionnés et étiquetés. Leur éventuelle destruction ne se fait qu'avec votre accord écrit et dans le respect des règles applicables."),
                          ("Quelle qualité d'image ?", "Résolution et format définis selon l'usage : consultation, preuve ou préservation patrimoniale. Un contrôle qualité est réalisé sur chaque lot.")])
                   + "</div></div>"),
         nav="services"))
@@ -144,7 +144,7 @@ def build():
     # Hébergement
     add(Page(
         "services/hebergement", "Hébergement et déploiement",
-        description="Hébergement d'ARCHIVA360 : SaaS, cloud privé, installation sur site ou hybride, multi-tenant isolé, sauvegarde 3-2-1, souveraineté des données.",
+        description="Hébergement d'ARCHIVA360 : SaaS, cloud privé, installation ou installation sur site, espaces isolés par organisation, sauvegarde et essai de restauration.",
         hero=page_hero("Vos données restent sous votre contrôle", "Cloud ADA, cloud privé, installation dans vos locaux ou architecture hybride : nous choisissons avec vous le mode de déploiement adapté à la sensibilité de vos archives.",
                        [("Services", "services/"), ("Hébergement", None)], "Service", buttons(btn("Étudier mon projet", "~/contact/?sujet=hebergement", "white"))),
         body=section(cols(*[card(t, d, ic) for t, d, ic in [
@@ -155,7 +155,7 @@ def build():
         + section('<div class="wp-block-columns cols-2 gap-lg" style="--cols:2"><div class="wp-block-column">'
                   + intro("Multi-organisations, strictement isolées", "ARCHIVA360 est une plateforme SaaS multi-organisations : un ministère, une banque, une université et une entreprise privée peuvent l'utiliser, chacun dans un environnement isolé. Pour les clients très sensibles, un tenant dédié est possible.", "Architecture")
                   + '</div><div class="wp-block-column">'
-                  + ul(["Chiffrement au repos et en transit", "Sauvegarde 3-2-1 : 3 copies, 2 supports, 1 hors site", "Réplication et plan de reprise d'activité", "Supervision (Prometheus, Grafana) et journalisation", "Séparation des environnements et tests d'intrusion"])
+                  + ul(["Échanges chiffrés (HTTPS) ; le chiffrement des fichiers au repos n'est pas encore livré", "Sauvegarde quotidienne, avec copie hors du serveur à mettre en place avec vous", "Essai de restauration, sans risque pour les données en service", "Supervision : état des services, disque, sauvegarde, alertes par e-mail", "Réplication et haute disponibilité : documentées, pas encore en service", "Audit de sécurité indépendant : à réaliser avant une mise en service sensible"])
                   + "</div></div>", "navy")
         + section(intro("Stockage", "Facturé selon le volume : 10 Go, 100 Go, 1 To, 10 To et plus. L'archivage longue durée fait l'objet d'un abonnement annuel.", "Volumes"), "mist", "is-compact"),
         nav="services"))

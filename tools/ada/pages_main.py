@@ -64,7 +64,7 @@ def build_home():
                     + '<ol class="chain">' + "".join(f"<li><b>{a}</b><span>{b}</span></li>" for a, b in [
                         ("Archives papier", "Inventaire et préparation"), ("Numérisation", "Scan et contrôle qualité"), ("Organisation", "Plan de classement"),
                         ("GED", "Travail au quotidien"), ("Archivage électronique", "Règles et traçabilité"), ("Conservation", "Cycle de vie maîtrisé"),
-                        ("Recherche", "Plein texte et métadonnées"), ("Preuve", "Empreinte et horodatage"), ("Préservation", "Lisible dans 30 ans")]) + "</ol>", "mist")
+                        ("Recherche", "Plein texte et métadonnées"), ("Preuve", "Empreinte et journal vérifiable"), ("Préservation", "Formats pérennes et intégrité")]) + "</ol>", "mist")
 
     poles = [
         ("consulting", "Consulting", "compass", "archiva360-plan-de-classement.webp", "Comprendre vos fonds et fixer les règles",
@@ -74,11 +74,11 @@ def build_home():
          "Notre centre de numérisation d'Abidjan prend en charge vos fonds : préparation, scan, OCR, indexation, contrôle qualité et import dans ARCHIVA360.",
          ["Scan A4, A3, livres, plans et grands formats", "OCR et indexation", "Contrôle qualité", "Migration de fonds existants"], "services/numerisation/"),
         ("software", "Software", "blocks", "archiva360-recherche-intelligente.webp", "ARCHIVA360, la plateforme",
-         "GED, archivage électronique, records management, archives physiques et IA documentaire dans un seul outil, en SaaS ou sur site.",
-         ["20 modules, de la capture au portail public", "Recherche en langage naturel", "Workflows, courrier et signature", "Application mobile ARCHIVA GO"], "archiva360/"),
+         "GED, archivage électronique, records management, courrier, parapheur et assistance documentaire dans un seul outil, hébergé ou sur site.",
+         ["De la capture à la conservation, dans un seul outil", "Recherche plein texte, ou avec vos mots", "Circuits, courrier et parapheur", "Application mobile ARCHIVA GO"], "archiva360/"),
         ("trust", "Trust & Preservation", "shield", "archiva360-compliance-center.webp", "Garantir l'intégrité dans la durée",
-         "Coffre-fort numérique, empreinte et horodatage, sauvegarde 3-2-1, plan de reprise et préservation des formats selon le modèle OAIS.",
-         ["Chiffrement, MFA, journal d'audit", "Empreinte SHA-256 et horodatage", "Sauvegarde 3-2-1 et reprise d'activité", "Préservation numérique OAIS"], "solutions/preservation-numerique/"),
+         "Empreinte de chaque fichier, journal vérifiable, sauvegarde hors du serveur dont la restauration est essayée, et une démarche de préservation inspirée du modèle OAIS.",
+         ["Double authentification et journal d'audit", "Empreinte SHA-256 et contrôle d'intégrité", "Sauvegarde et essai de restauration", "Plan de préservation construit avec vous"], "solutions/preservation-numerique/"),
     ]
     tabs_nav = "".join(f'<button role="tab" id="tab-{k}" aria-controls="panel-{k}" aria-selected="{"true" if i == 0 else "false"}" tabindex="{0 if i == 0 else -1}">{icon(ic)}{t}</button>' for i, (k, t, ic, *_ ) in enumerate(poles))
     panels = "".join(
@@ -93,11 +93,11 @@ def build_home():
         + intro("ARCHIVA360 : capturer, gérer, archiver, préserver", "Un seul outil pensé pour les réalités africaines : archives physiques et numériques, plusieurs pays, français et anglais, cloud ou sur site.", "La plateforme")
         + cols(*[feature(t, d, ic, "h4") for t, d, ic in [
             ("Capture et OCR", "Scanner, importer, lire et extraire les données.", "scan"),
-            ("Recherche intelligente", "« Factures supérieures à 5 millions FCFA ».", "search"),
+            ("Recherche avec vos mots", "« Les factures de plus de 5 millions reçues en mars ».", "search"),
             ("Records management", "Règles de conservation et échéances automatiques.", "hourglass"),
-            ("Archives physiques", "Boîtes localisées et QR codes.", "qr")]], n=2, cls="gap-sm")
-        + buttons(btn("Découvrir ARCHIVA360", "~/archiva360/", "white"), btn("Les 20 modules", "~/archiva360/modules/", "outline")).replace('class="wp-block-buttons', 'class="wp-block-buttons mt-l')
-        + '</div><div class="wp-block-column">' + img("archiva360-archives-physiques.webp", "Fiche d'une boîte d'archives dans ARCHIVA360", frame=True) + "</div></div>"
+            ("Courrier et parapheur", "Enregistrer, affecter, viser et signer.", "inbox")]], n=2, cls="gap-sm")
+        + buttons(btn("Découvrir ARCHIVA360", "~/archiva360/", "white"), btn("Les modules", "~/archiva360/modules/", "outline")).replace('class="wp-block-buttons', 'class="wp-block-buttons mt-l')
+        + '</div><div class="wp-block-column">' + img("archiva360-workflow.webp", "Illustration : circuits de validation dans ARCHIVA360", frame=True) + "</div></div>"
         + notice("<strong>Une règle non négociable :</strong> l'IA assiste, elle ne décide pas. Destruction, classement définitif et droits d'accès sont toujours validés par une personne habilitée, avec traçabilité.").replace('class="notice"', 'class="notice mt-l"'), "navy")
 
     sectors = section(intro("Pour les organisations qui ne peuvent pas perdre un document", "Administrations, banques, assurances, hôpitaux, universités, industries : chaque secteur a ses documents et ses obligations.", "Secteurs", split=True)
@@ -136,7 +136,7 @@ def build_home():
                    + faq([("ADA est-il un éditeur de logiciel ou un prestataire de services ?", "Les deux. ADA commence comme une société de transformation documentaire (conseil, numérisation, migration) et édite la plateforme ARCHIVA360. Vous pouvez faire appel à nos services, à la plateforme, ou aux deux."),
                           ("Nos données restent-elles en Côte d'Ivoire ?", "Vous choisissez : hébergement par ADA, cloud privé, installation dans vos locaux ou architecture hybride. Pour les administrations, nous privilégions la souveraineté des données."),
                           ("Combien coûte un projet ?", "Cela dépend des volumes, du nombre d'utilisateurs et du niveau de sécurité. Les abonnements démarrent à partir de 25 000 FCFA par mois ; la numérisation est facturée à la page ou au projet. Un audit permet de chiffrer précisément."),
-                          ("Faut-il tout numériser ?", "Non. L'audit identifie les fonds prioritaires : les documents les plus consultés, les plus précieux ou les plus menacés. Les autres peuvent rester sur papier, inventoriés et localisés grâce aux QR codes."),
+                          ("Faut-il tout numériser ?", "Non. L'audit identifie les fonds prioritaires : les documents les plus consultés, les plus précieux ou les plus menacés. Les autres peuvent rester sur papier, inventoriés et localisés."),
                           ("La plateforme est-elle conforme à la réglementation ivoirienne ?", "ARCHIVA360 est conçue à partir du cadre ivoirien (transactions électroniques, archivage électronique, protection des données) et des normes internationales. Nous faisons valider chaque dispositif par un juriste et ne revendiquons aucune conformité sans validation indépendante.")])
                    + "</div></div>", "mist")
 
@@ -155,7 +155,7 @@ def build_company():
               ("Ancrage africain", "Une solution pensée pour l'Afrique, pas une adaptation d'un logiciel étranger.", "globe"),
               ("Honnêteté", "Nous ne promettons pas une conformité que nous n'avons pas fait valider.", "scale")]
     diff = ["Pensée pour l'Afrique", "Multi-pays : Côte d'Ivoire, UEMOA, CEDEAO, Afrique", "Français et anglais, puis portugais et arabe", "Archives physiques et numériques",
-            "IA documentaire", "Préservation longue durée, pas seulement du stockage", "Cloud et sur site", "Prix adaptés au marché africain", "Centre de numérisation", "Conseil et logiciel"]
+            "Assistance documentaire calculée sur votre serveur", "Préservation longue durée, pas seulement du stockage", "Cloud et sur site", "Prix adaptés au marché africain", "Centre de numérisation", "Conseil et logiciel"]
     add(Page("entreprise", "Qui sommes-nous ?",
              description="African Digital Archives (ADA) : une infrastructure africaine de confiance documentaire, née à Abidjan. Vision, mission, valeurs et expertise.",
              hero=page_hero("Une infrastructure africaine de confiance documentaire", "ADA accompagne les organisations africaines dans la transformation de leurs archives physiques et numériques en un patrimoine documentaire sécurisé, organisé, accessible, traçable et durable.",
@@ -194,9 +194,9 @@ def build_company():
                        + '<ol class="chain">' + "".join(f"<li><b>{s}</b></li>" for s in ["Prospection", "Diagnostic gratuit", "Audit documentaire", "Plan d'archivage", "Projet pilote", "Numérisation", "ARCHIVA360", "Formation", "Déploiement"]) + "</ol>"
                        + '<p class="has-text-align-center has-muted-color mt-m">… puis un abonnement annuel pour l\'hébergement, la maintenance, le support et l\'évolution.</p>', "mist")
              + section(intro("La feuille de route produit", "", "Versions") + cols(
-                 card("MVP", "Authentification, organisations, utilisateurs, rôles, documents, dossiers, métadonnées, upload, OCR, recherche, prévisualisation, versions, audit trail, permissions, QR codes, conservation de base, tableau de bord, administration, sauvegarde.", "check-circle", tag="Lancement"),
-                 card("Version 2", "Workflows, courrier, signature, API, IA avancée, archives physiques, application mobile, SSO, intégrations.", "layers", tag="Ensuite"),
-                 card("Version 3", "Préservation OAIS, migration de formats, registre d'empreintes, archivage distribué, portail public, marketplace, Academy, réseau africain.", "globe", tag="À terme"), n=3)),
+                 card("Disponible", "Documents, dossiers, métadonnées, versions, OCR, recherche, droits, journal d'audit, conservation et élimination, circuits, courrier, parapheur et signature simple, capture, modules métier et packs, API, annuaire et connexion unique, application mobile, assistant documentaire, sauvegarde.", "check-circle", tag="Aujourd'hui"),
+                 card("En préparation", "Suivi des boîtes d'archives physiques (étiquettes, prêts), signature par certificat, horodatage par un tiers, partage avec l'extérieur, portail de consultation, chiffrement des fichiers au repos.", "layers", tag="Ensuite"),
+                 card("À terme", "Identification et migration des formats, assistant conversationnel, comparaison de documents, stockage redondant, réseau africain d'archives.", "globe", tag="Plus tard"), n=3)),
              nav="entreprise"))
 
     roles = [("Direction générale", "Pilote la stratégie, les partenariats et le développement.", "briefcase"),
