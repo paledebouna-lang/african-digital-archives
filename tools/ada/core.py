@@ -90,9 +90,9 @@ MENU = [
             ("solutions/sae/", "Archivage électronique (SAE)", "Conserver avec valeur probante", "archive"),
             ("solutions/records-management/", "Records management", "Règles, cycle de vie, sort final", "hourglass"),
             ("solutions/capture-numerisation/", "Capture et numérisation", "Scan, OCR, indexation", "scan"),
-            ("solutions/archives-physiques/", "Archives physiques", "Boîtes, rayonnages, QR codes", "box"),
-            ("solutions/ia-documentaire/", "IA documentaire", "Lire, classer, extraire, résumer", "sparkles"),
-            ("solutions/securite/", "Sécurité et coffre-fort", "Chiffrement, MFA, audit", "shield"),
+            ("solutions/archives-physiques/", "Archives physiques", "Localiser les originaux papier", "box"),
+            ("solutions/ia-documentaire/", "Assistance documentaire", "Lire, proposer, repérer", "sparkles"),
+            ("solutions/securite/", "Sécurité", "Double authentification, droits, journal", "shield"),
             ("solutions/preservation-numerique/", "Préservation numérique", "Lisible dans 30 ans (OAIS)", "layers"),
             ("solutions/workflow-courrier/", "Workflow et courrier", "Circuits de validation, signature", "workflow"),
         ],
@@ -103,8 +103,8 @@ MENU = [
         "cols": 2,
         "items": [
             ("archiva360/", "Vue d'ensemble", "Capture, gestion, archivage, IA", "blocks"),
-            ("archiva360/modules/", "Les 20 modules", "Du tableau de bord au portail public", "layers"),
-            ("archiva360/archiva-ai/", "ARCHIVA AI", "L'assistant documentaire", "sparkles"),
+            ("archiva360/modules/", "Les modules", "Ce qui est disponible, ce qui est prévu", "layers"),
+            ("archiva360/archiva-ai/", "Assistant documentaire", "Il propose, vous décidez", "sparkles"),
             ("archiva360/archiva-go/", "ARCHIVA GO", "L'application mobile", "smartphone"),
             ("archiva360/offres-et-tarifs/", "Offres et tarifs", "Start, Business, Enterprise, Government", "briefcase"),
             ("archiva360/demo-interactive/", "Démo interactive", "Essayez la plateforme maintenant", "play"),
@@ -264,7 +264,7 @@ def chips(items):
     return '<ul class="chips">' + "".join(f"<li>{i}</li>" for i in items) + "</ul>"
 
 
-def img(name, alt, w=1600, h=1000, frame=False, url_label="app.archiva360.africa", caption="", cls="", lazy=True):
+def img(name, alt, w=1600, h=1000, frame=False, url_label="archiva.adarchives.pro", caption="", cls="", lazy=True):
     loading = ' loading="lazy" decoding="async"' if lazy else ' fetchpriority="high"'
     tag = (f'<img width="{w}" height="{h}" src="~/{SITE["uploads"]}{name}" alt="{html.escape(alt, quote=True)}"'
            f' class="wp-image-{abs(hash(name)) % 900 + 100}"{loading}>')

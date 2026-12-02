@@ -249,7 +249,7 @@ N4 = {
 <h3>Le cadre ivoirien</h3>
 <p>En Côte d'Ivoire, la loi n°2013-546 relative aux transactions électroniques reconnaît l'écrit électronique, et le <strong>décret n°2014-106</strong> précise les conditions de l'écrit et de la signature électroniques. L'ANSSI Côte d'Ivoire recense ces textes.</p>
 <h3>Signer puis archiver</h3>
-<p>Une signature électronique doit pouvoir être vérifiée des années plus tard, alors que les certificats expirent. D'où l'importance d'archiver le document signé <strong>avec ses éléments de preuve</strong> : certificat, jeton d'horodatage, dossier de preuve du prestataire. ARCHIVA360 s'appuie sur des prestataires de signature de confiance et archive ces éléments avec le document.</p>
+<p>Une signature électronique doit pouvoir être vérifiée des années plus tard, alors que les certificats expirent. D'où l'importance d'archiver le document signé <strong>avec ses éléments de preuve</strong> : certificat, jeton d'horodatage, dossier de preuve du prestataire. ARCHIVA360 propose aujourd'hui une signature simple ; la signature par certificat, avec un prestataire de confiance, est prévue.</p>
 <div class="lesson-key"><p><strong>À retenir</strong></p><ul><li>Clé privée + certificat : identité du signataire et intégrité du document.</li><li>Niveau de signature proportionné à l'enjeu.</li><li>Archiver le document signé avec toutes ses preuves.</li></ul></div>""",
             "quiz": [
                 Q("Que garantit une signature électronique avancée ?",
