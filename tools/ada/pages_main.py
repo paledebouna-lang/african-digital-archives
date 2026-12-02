@@ -257,17 +257,17 @@ def build_contact():
              nav="contact"))
 
     add(Page("espace-client", "Espace client",
-             description="Accédez à votre espace client ARCHIVA360 : connexion sécurisée, utilisateurs et rôles, démo interactive et formations ARCHIVA Academy.",
-             hero=page_hero("Espace client", "Accédez à votre espace ARCHIVA360 : archives, utilisateurs, workflows, demandes, statistiques, factures, politiques de conservation et audits.", [("Espace client", None)], "Connexion", light=True),
+             description="Connectez-vous à ARCHIVA360, essayez la démo interactive ou demandez une démonstration.",
+             hero=page_hero("Espace client", "Connectez-vous à ARCHIVA360 : vos documents, vos tâches, votre courrier et votre parapheur.", [("Espace client", None)], "Connexion", light=True),
              body=section('<div class="container is-narrow" style="padding:0"><div class="wp-block-columns gap-lg" style="--cols:2"><div class="wp-block-column"><div class="form-card">'
                           + '<h2 style="font-size:1.4rem">Connexion</h2>'
-                          + '<p>Connectez-vous à votre espace ARCHIVA360 avec l\'adresse e-mail à laquelle vous avez reçu votre invitation.</p>'
-                          + btn("Se connecter à ARCHIVA360", "~/archiva360/connexion/")
-                          + '<p class="has-muted-color mt-m">Mot de passe oublié ? Utilisez le lien « Mot de passe oublié » de la page de connexion. Les comptes sont créés par l\'administrateur de votre organisation, depuis « Utilisateurs et rôles ».</p></div></div>'
-                          + '<div class="wp-block-column"><div class="notice is-success"><p><strong>Envie d\'essayer dès maintenant ?</strong> La démo interactive ARCHIVA360 fonctionne dans votre navigateur, avec un espace d\'exemple prêt à l\'emploi.</p></div>'
+                          + '<p>Connectez-vous avec les identifiants que l\'administrateur de votre organisation vous a communiqués.</p>'
+                          + btn("Se connecter à ARCHIVA360", SITE["app_login"])
+                          + '<p class="has-muted-color mt-m">Mot de passe oublié ? Utilisez le lien « Mot de passe oublié » de la page de connexion. Les comptes sont créés par l\'administrateur de votre organisation. Si votre organisation a sa propre adresse ARCHIVA360, utilisez celle-ci.</p></div></div>'
+                          + '<div class="wp-block-column"><div class="notice is-success"><p><strong>Envie d\'essayer dès maintenant ?</strong> La démo interactive fonctionne dans votre navigateur, avec un espace d\'exemple. C\'est une maquette, pas le produit complet.</p></div>'
                           + btn("Ouvrir la démo interactive", "~/archiva360/demo-interactive/")
                           + '<h3 class="mt-l">Dans votre espace</h3>'
-                          + ul(["Mes archives", "Mes utilisateurs", "Mes workflows", "Mes demandes", "Mes statistiques", "Mes factures", "Mes politiques de conservation", "Mes audits"])
+                          + ul(["Documents et dossiers", "Recherche", "Tâches et circuits", "Courrier", "Parapheur", "Conservation et échéances", "Journal d'audit"])
                           + f'<p class="has-muted-color">Pas encore client ? <a href="~/contact/?sujet=demo">Demandez une démonstration</a>.</p></div></div></div>'),
              nav="", search=False))
 
