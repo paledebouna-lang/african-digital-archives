@@ -9,7 +9,7 @@ SOLUTIONS = [
         "slug": "ged", "title": "GED — Gestion électronique des documents", "short": "GED", "icon": "folder",
         "desc": "Enregistrer, classer, versionner et retrouver vos documents au quotidien, avec droits d'accès et traçabilité.",
         "hero": "Vos équipes créent, reçoivent et modifient des documents toute la journée. La GED d'ARCHIVA360 les range au bon endroit, avec les bonnes métadonnées, et les rend retrouvables sans connaître leur classement.",
-        "shot": ("archiva360-document-ocr.webp", "Illustration : fiche d'un document dans ARCHIVA360"),
+        "shot": ("archiva360-fiche-document.webp", "Capture d'écran : fiche d'un document dans ARCHIVA360"),
         "features": [
             ("Dépôt et import", "Dépôt à l'écran, en lot, par dossier surveillé, par e-mail, par l'API ou depuis le téléphone.", "download"),
             ("Classement structuré", "Plan de classement, types de documents, métadonnées obligatoires par type, dossiers d'affaire.", "folder"),
@@ -21,7 +21,7 @@ SOLUTIONS = [
         "detail_h": "Un classement que tout le monde comprend",
         "detail": "<p>La plupart des organisations ne manquent pas de documents : elles manquent d'un classement commun. ARCHIVA360 part de votre organisation réelle (Direction générale, Finance, RH, Juridique, Technique…) et la traduit en dossiers et en types de documents.</p><p>Chaque type de document porte ses propres métadonnées obligatoires. Une facture demande un fournisseur, un numéro et un montant ; un contrat, des parties et une échéance. Le classement cesse de dépendre de la mémoire de chacun.</p>",
         "detail_list": ["Arborescence type : Direction générale › Juridique › Contrats, Contentieux, Conventions", "Valeurs repérées dans le texte et proposées à l'utilisateur, qui valide", "Doublons signalés : même fichier ou contenu presque identique", "Documents liés entre eux : un contrat, ses avenants, ses factures"],
-        "detail_shot": ("archiva360-plan-de-classement.webp", "Illustration : plan de classement"),
+        "detail_shot": ("archiva360-classification.webp", "Capture d'écran : vue de classification des archives"),
         "faq": [
             ("Quelle différence entre la GED et l'archivage électronique ?", "La GED sert à travailler sur des documents vivants : les créer, les modifier, les faire circuler. L'archivage intervient quand un document doit être conservé selon des règles, avec intégrité, traçabilité et durée de conservation. ARCHIVA360 réunit les deux."),
             ("Peut-on reprendre nos fichiers existants ?", "Oui, c'est un service de nos équipes : dédoublonnage, classement, métadonnées, puis import. Voir notre service de migration."),
@@ -32,7 +32,7 @@ SOLUTIONS = [
         "slug": "sae", "title": "Archivage électronique", "short": "Archivage électronique", "icon": "archive",
         "desc": "Conserver vos documents avec intégrité, traçabilité et durées de conservation maîtrisées, jusqu'à leur élimination ou leur versement.",
         "hero": "Un document archivé doit rester intègre et retrouvable pendant toute sa durée de conservation. ARCHIVA360 applique vos règles, calcule les échéances et trace chaque décision, jusqu'au sort final.",
-        "shot": ("archiva360-retention-center.webp", "Illustration : calendrier de conservation"),
+        "shot": ("archiva360-situation-archives.webp", "Capture d'écran : situation des archives et échéances"),
         "features": [
             ("Empreinte à l'entrée", "Chaque fichier reçoit une empreinte SHA-256 à son dépôt, avec ses métadonnées.", "archive"),
             ("Contrôle d'intégrité", "Les empreintes sont revérifiées périodiquement et à la demande. Toute altération est signalée.", "fingerprint"),
@@ -44,7 +44,7 @@ SOLUTIONS = [
         "detail_h": "Du document actif au sort final, sans rupture",
         "detail": "<p>Un document suit un cycle de vie : il est créé, utilisé, consulté de temps en temps, puis conservé à long terme, versé ou éliminé. ARCHIVA360 applique les règles définies pour chaque type de document et calcule les échéances à votre place.</p><p>Quand une échéance arrive, rien n'est supprimé automatiquement. Une élimination passe par un bordereau que deux personnes valident. La fiche du document et la trace de la décision sont conservées.</p>",
         "detail_list": ["Calendrier des échéances, par règle et par période", "Bordereau d'élimination validé par deux personnes", "Bordereau de versement et export au format SEDA 2.1", "Pas de bouton « supprimer définitivement » accessible à tous"],
-        "detail_shot": ("archiva360-audit-trail.webp", "Illustration : journal d'audit"),
+        "detail_shot": ("archiva360-journal-audit.webp", "Capture d'écran : journal d'audit"),
         "extra": "cycle",
         "faq": [
             ("Un document archivé électroniquement a-t-il une valeur juridique en Côte d'Ivoire ?", "Le cadre ivoirien reconnaît l'archivage électronique sécurisé (loi n°2013-546 relative aux transactions électroniques, décret n°2016-851 sur les modalités de l'archivage électronique). La valeur probante dépend des conditions de conservation : intégrité, traçabilité, durée. Nous ne présentons pas ARCHIVA360 comme conforme à un texte tant qu'un juriste ne l'a pas validé pour votre cas."),
@@ -57,7 +57,7 @@ SOLUTIONS = [
         "slug": "records-management", "title": "Records management", "short": "Records management", "icon": "hourglass",
         "desc": "Gérer vos documents d'activité selon leur contexte, leurs responsables, leurs métadonnées et leur cycle de vie, dans l'esprit de l'ISO 15489.",
         "hero": "Le records management est ce qui fait passer une GED à une véritable plateforme d'archivage : chaque document d'activité a un contexte, un responsable, des règles et une fin de vie prévue.",
-        "shot": ("archiva360-plan-de-classement.webp", "Illustration : plan de classement et règles de gestion"),
+        "shot": ("archiva360-classification.webp", "Capture d'écran : vue de classification des archives"),
         "features": [
             ("Plan de classement", "Une arborescence de dossiers, avec ses droits, validée par l'archiviste.", "workflow"),
             ("Types de documents", "Pour chaque type : métadonnées, confidentialité par défaut, dossier par défaut.", "file"),
@@ -69,7 +69,7 @@ SOLUTIONS = [
         "detail_h": "Un plan de classement construit avec vous",
         "detail": "<p>Nous ne livrons pas un plan de classement générique. Notre archiviste le construit avec vos services, à partir de vos documents réels et de vos obligations. Il est ensuite paramétré dans ARCHIVA360 et documenté.</p><p>Les métadonnées font partie des concepts fondamentaux du records management selon l'ISO 15489. Chaque type de document reçoit les siennes, que vous définissez sans développement.</p>",
         "detail_list": ["Plan de classement validé et paramétré", "Référentiel des durées de conservation", "Classification archivistique par thésaurus", "Documentation remise à l'organisation"],
-        "detail_shot": ("archiva360-retention-center.webp", "Illustration : échéances de conservation"),
+        "detail_shot": ("archiva360-situation-archives.webp", "Capture d'écran : situation des archives et échéances"),
         "extra": "cycle",
         "faq": [
             ("Faut-il un archiviste dans notre organisation ?", "Ce n'est pas obligatoire au démarrage. ADA met à disposition un archiviste pour concevoir les règles, puis forme un référent interne. À terme, un responsable documentaire identifié reste une bonne pratique."),
@@ -80,7 +80,7 @@ SOLUTIONS = [
         "slug": "capture-numerisation", "title": "Capture et numérisation", "short": "Capture et numérisation", "icon": "scan",
         "desc": "Importer, lire le texte, séparer les lots et proposer l'indexation : le papier devient une information exploitable.",
         "hero": "Un document scanné sans OCR ni métadonnées n'est qu'une image. ARCHIVA360 transforme chaque page capturée en document lisible, classé et retrouvable.",
-        "shot": ("archiva360-document-ocr.webp", "Illustration : validation d'une pièce capturée"),
+        "shot": ("archiva360-validation-capture.webp", "Capture d'écran : validation d'une pièce capturée"),
         "features": [
             ("Dépôt et import en lot", "Les fichiers de votre scanner arrivent dans un casier par dépôt ou par dossier surveillé ; photo depuis le téléphone avec ARCHIVA GO.", "scan"),
             ("OCR", "Lecture du texte des documents imprimés, en français, en anglais et en arabe, y compris dans un même document.", "file"),
@@ -92,7 +92,7 @@ SOLUTIONS = [
         "detail_h": "Exemple : un lot de factures",
         "detail": "<p>Un opérateur dépose un lot de factures scannées dans un casier. ARCHIVA360 lit chaque document, reconnaît qu'il s'agit d'une facture d'après vos règles, et extrait les champs que vous avez définis : numéro, date, fournisseur, montant.</p><p>L'opérateur voit la pièce et les valeurs proposées côte à côte, corrige si besoin et valide. Les factures sont alors retrouvables par fournisseur, par montant ou par période. Si tout est valide, le classement peut se faire sans intervention.</p>",
         "detail_list": ["Règles de reconnaissance par mots-clés, par type de document", "Règles d'extraction par champ", "Classement automatique quand toutes les valeurs sont valides", "Supervision de la chaîne de capture"],
-        "detail_shot": ("archiva360-recherche-intelligente.webp", "Illustration : recherche sur les données extraites"),
+        "detail_shot": ("archiva360-recherche.webp", "Capture d'écran : recherche dans ARCHIVA360"),
         "chain": True,
         "faq": [
             ("Vous numérisez aussi pour nous ?", "Oui. Notre centre de numérisation d'Abidjan prend en charge vos fonds, ou nos équipes interviennent sur site. Voir le service Numérisation."),
@@ -104,7 +104,7 @@ SOLUTIONS = [
         "slug": "archives-physiques", "title": "Archives physiques", "short": "Archives physiques", "icon": "box",
         "desc": "Savoir où se trouve l'original papier de chaque document. Le suivi complet des boîtes, par étiquette et par code, est en préparation.",
         "hero": "Beaucoup de dossiers sont hybrides : une partie papier, une partie numérique. ARCHIVA360 indique dès aujourd'hui où se trouve l'original ; le suivi des boîtes et de leurs mouvements est la prochaine étape.",
-        "shot": ("archiva360-archives-physiques.webp", "Illustration : fiche d'une boîte d'archives physiques (fonction prévue)"),
+        "shot": ("archiva360-localisation.webp", "Capture d'écran : arborescence des emplacements physiques"),
         "features": [
             ("Localisation", "Site, salle, épi, travée, tablette, boîte : chaque emplacement a sa cote. <b>Disponible.</b>", "map-pin"),
             ("Lien papier–numérique", "La fiche du document indique où se trouve l'original. <b>Disponible.</b>", "link"),
@@ -125,7 +125,7 @@ SOLUTIONS = [
         "slug": "ia-documentaire", "title": "Assistance documentaire", "short": "Assistance documentaire", "icon": "sparkles",
         "desc": "Lecture du texte, classement proposé, valeurs repérées, doublons et recherche avec vos mots : calculés sur votre serveur, sous contrôle humain.",
         "hero": "L'assistant d'ARCHIVA360 lit vos documents et vous fait des propositions. Avec une règle simple : il propose, vous décidez. Et aucun document ne quitte votre serveur.",
-        "shot": ("archiva360-archiva-ai.webp", "Illustration : l'assistant documentaire"),
+        "shot": ("archiva360-assistant.webp", "Capture d'écran : l'assistant documentaire"),
         "features": [
             ("Lecture du texte", "OCR des documents scannés et des photos.", "file"),
             ("Classement proposé", "Un dossier et des mots-clés, d'après les documents voisins déjà classés.", "folder"),
@@ -137,7 +137,7 @@ SOLUTIONS = [
         "detail_h": "Il propose. Il ne décide pas.",
         "detail": "<p>L'assistant ne modifie rien de lui-même : chaque proposition est à accepter. Il respecte les droits de la personne : un document n'est comparé qu'à ceux qu'elle peut voir.</p><p>Nous préférons le dire clairement : ce n'est pas une intelligence artificielle générative. Il ne converse pas, ne compare pas deux contrats et ne construit pas de chronologie. Ces fonctions sont prévues ; elles ne sont pas livrées.</p>",
         "detail_list": ["Tout est calculé sur votre serveur, sans service extérieur", "Chaque proposition acceptée est inscrite au journal d'audit", "Résumé rédigé : en option, avec un modèle installé chez vous ou extérieur", "Assistant conversationnel, comparaison, chronologie : prévus"],
-        "detail_shot": ("archiva360-recherche-intelligente.webp", "Illustration : recherche avec vos mots"),
+        "detail_shot": ("archiva360-recherche.webp", "Capture d'écran : recherche avec vos mots"),
         "faq": [
             ("Nos documents servent-ils à entraîner un modèle d'IA ?", "Non. L'assistant ne repose pas sur un modèle entraîné : ce sont des calculs faits sur votre serveur, sur vos seuls documents."),
             ("Fonctionne-t-il sur une installation sur site ?", "Oui, entièrement. Seule l'option de résumé rédigé peut faire appel à un service extérieur, si vous le décidez ; un document confidentiel ne lui est jamais envoyé."),
@@ -147,7 +147,7 @@ SOLUTIONS = [
         "slug": "securite", "title": "Sécurité", "short": "Sécurité", "icon": "shield",
         "desc": "Double authentification, droits fins, journal vérifiable, filtrage des fichiers, sauvegarde et essai de restauration.",
         "hero": "Incendie, dégât des eaux, rançongiciel, suppression accidentelle : vos archives doivent y survivre. Voici ce qu'ARCHIVA360 fait aujourd'hui pour cela, et ce qui reste à faire.",
-        "shot": ("archiva360-security-center.webp", "Illustration : sécurité et état du serveur"),
+        "shot": ("archiva360-profils-droits.webp", "Capture d'écran : profils et droits"),
         "features": [
             ("Chiffrement", "Les échanges sont chiffrés (HTTPS), ainsi que les secrets saisis à l'écran. Le chiffrement des fichiers au repos n'est pas encore livré.", "lock"),
             ("Double authentification et connexion unique", "Code d'une application sur téléphone, imposable par profil ; annuaire LDAP et OpenID Connect.", "key"),
@@ -159,7 +159,7 @@ SOLUTIONS = [
         "detail_h": "Ce qui est vérifié, et ce qui ne l'est pas",
         "detail": "<p>En Afrique comme ailleurs, les archives disparaissent rarement par manque de logiciel : elles disparaissent dans un incendie, une inondation ou une attaque par rançongiciel. La première protection est une sauvegarde hors du site, dont la restauration a été essayée.</p><p>Nous avons mené une revue de sécurité interne du produit. Elle ne remplace pas un audit indépendant ni un essai d'intrusion, que nous recommandons avant toute mise en service sensible.</p>",
         "detail_list": ["Journal d'audit chaîné, vérifiable à l'écran", "Politique de mots de passe, session limitée, verrouillage après cinq échecs", "Aucun document gardé sur les téléphones", "Coffre-fort chiffré, réplication, haute disponibilité : prévus", "Audit indépendant et essai d'intrusion : à réaliser"],
-        "detail_shot": ("archiva360-compliance-center.webp", "Illustration : contrôles"),
+        "detail_shot": ("archiva360-controle-integrite.webp", "Capture d'écran : contrôle d'intégrité"),
         "faq": [
             ("Où sont hébergées nos données ?", "Selon votre choix : dans votre propre infrastructure, ou sur un serveur hébergé par ADA. Nous vous indiquons toujours le lieu d'hébergement avant de commencer."),
             ("Êtes-vous certifiés ISO 27001 ?", "Non. ISO 27001 nous sert de référentiel de conception. Nous ne revendiquons aucune certification tant qu'elle n'a pas été obtenue auprès d'un organisme accrédité."),
@@ -169,7 +169,7 @@ SOLUTIONS = [
         "slug": "preservation-numerique", "title": "Préservation numérique", "short": "Préservation numérique", "icon": "layers",
         "desc": "Maintenir l'accès à vos documents sur des décennies malgré l'évolution des logiciels, des formats et des supports : une démarche que nous menons avec vous.",
         "hero": "Un fichier créé aujourd'hui peut devenir illisible dans 20 ans. La préservation numérique est d'abord une démarche, que nos archivistes conduisent avec vous ; ARCHIVA360 en outille aujourd'hui une partie.",
-        "shot": ("archiva360-compliance-center.webp", "Illustration : contrôles d'intégrité"),
+        "shot": ("archiva360-controle-integrite.webp", "Capture d'écran : contrôle d'intégrité"),
         "features": [
             ("Contrôle d'intégrité", "Vérification périodique des empreintes de tous les fichiers. <b>Disponible.</b>", "fingerprint"),
             ("Formats pérennes", "Conversion des fichiers bureautiques en PDF/A à la capture. <b>Disponible.</b>", "file"),
@@ -181,7 +181,7 @@ SOLUTIONS = [
         "detail_h": "Le modèle OAIS comme référence",
         "detail": "<p>Le modèle OAIS (ISO 14721) est la référence internationale de la préservation à long terme. Il décrit l'entrée des documents dans l'archive, leur stockage, la gestion de leurs données, l'accès, et leur migration vers de nouveaux supports et formats.</p><p>ARCHIVA360 ne couvre pas encore toutes ces fonctions. Pour les fonds historiques et patrimoniaux, nous construisons avec vous un plan de préservation, et nous vous disons ce que l'outil prend en charge et ce qui relève d'une procédure.</p>",
         "detail_list": ["Empreintes vérifiées périodiquement", "PDF/A pour les documents bureautiques capturés", "Paquets de versement SEDA", "Stockage redondant, migration, portail de consultation : prévus"],
-        "detail_shot": ("archiva360-audit-trail.webp", "Illustration : traçabilité des opérations"),
+        "detail_shot": ("archiva360-journal-audit.webp", "Capture d'écran : journal d'audit"),
         "faq": [
             ("La préservation concerne-t-elle toutes les organisations ?", "Surtout celles qui conservent des documents plus de 10 ans : administrations, universités, banques, patrimoine. Pour les autres, un bon format de conservation et un contrôle d'intégrité suffisent souvent."),
         ],
@@ -190,7 +190,7 @@ SOLUTIONS = [
         "slug": "workflow-courrier", "title": "Circuits, courrier et parapheur", "short": "Circuits et courrier", "icon": "workflow",
         "desc": "Des circuits de validation dessinés à l'écran, la gestion du courrier arrivé et départ, et un parapheur pour viser et signer.",
         "hero": "Un contrat déposé par un agent passe par le juridique, puis par la direction qui le signe au parapheur, et suit ensuite sa règle de conservation. Sans e-mail perdu, sans parapheur égaré.",
-        "shot": ("archiva360-workflow.webp", "Illustration : concepteur de circuits"),
+        "shot": ("archiva360-circuit.webp", "Capture d'écran : suivi d'un circuit de validation"),
         "features": [
             ("Concepteur visuel", "Vous dessinez le circuit à l'écran : étapes, branches parallèles, décisions.", "workflow"),
             ("Délais et relances", "Délai par étape, relances automatiques, délégation en cas d'absence, transfert de tâche.", "clock"),

@@ -21,9 +21,15 @@ from ada import core, pages_academy, pages_demo, pages_main, pages_solutions, pa
 
 
 def images():
-    from ada import mockups, covers
+    import shutil
+    from ada import covers
     tmp = tempfile.mkdtemp()
-    jobs = mockups.build(tmp) + covers.build(tmp)
+    # Les images d'écran sont de vraies captures du produit (tools/captures/), plus des maquettes.
+    cap = os.path.join(HERE, "captures")
+    for f in sorted(os.listdir(cap)):
+        if f.endswith(".png"):
+            shutil.copy(os.path.join(cap, f), os.path.join(ROOT, core.SITE["uploads"], f))
+    jobs = covers.build(tmp)
     jf = os.path.join(tmp, "jobs.json")
     with open(jf, "w") as f:
         json.dump(jobs, f)

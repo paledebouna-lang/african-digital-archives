@@ -42,7 +42,7 @@ def build_home():
 <h1>Préserver aujourd'hui. <em>Transmettre demain.</em></h1>
 <p class="home-hero__lead">La plateforme africaine de gestion, d'archivage et de préservation documentaire. ADA transforme vos archives papier et numériques en un patrimoine organisé, sécurisé et durable.</p>
 {buttons(btn("Demander un audit", "~/contact/?sujet=audit"), btn("Découvrir ARCHIVA360", "~/archiva360/", "outline"))}
-<p class="home-hero__note">{icon("shield")}Hébergement en Côte d'Ivoire, en cloud privé ou dans vos locaux.</p></div>
+<p class="home-hero__note">{icon("shield")}Hébergé par ADA ou installé dans vos locaux, selon votre choix.</p></div>
 <div class="home-hero__media">{img("archiva360-tableau-de-bord.webp", "Tableau de bord de la plateforme ARCHIVA360", frame=True, lazy=False)}</div>
 </div></section>
 <div class="standards-strip"><div class="container"><p class="standards-strip__label">Une démarche fondée sur les références reconnues</p><ul>
@@ -67,16 +67,16 @@ def build_home():
                         ("Recherche", "Plein texte et métadonnées"), ("Preuve", "Empreinte et journal vérifiable"), ("Préservation", "Formats pérennes et intégrité")]) + "</ol>", "mist")
 
     poles = [
-        ("consulting", "Consulting", "compass", "archiva360-plan-de-classement.webp", "Comprendre vos fonds et fixer les règles",
+        ("consulting", "Consulting", "compass", "archiva360-classification.webp", "Comprendre vos fonds et fixer les règles",
          "Audit documentaire, plan de classement, politique d'archivage et conformité. Nos archivistes et juristes posent les règles avant de choisir l'outil.",
          ["Audit documentaire et cartographie des fonds", "Plan de classement et référentiel de conservation", "Politique d'archivage", "Accompagnement à la conformité"], "services/conseil/"),
-        ("digitalisation", "Digitalisation", "scan", "archiva360-document-ocr.webp", "Transformer le papier en information exploitable",
+        ("digitalisation", "Digitalisation", "scan", "archiva360-validation-capture.webp", "Transformer le papier en information exploitable",
          "Notre centre de numérisation d'Abidjan prend en charge vos fonds : préparation, scan, OCR, indexation, contrôle qualité et import dans ARCHIVA360.",
          ["Scan A4, A3, livres, plans et grands formats", "OCR et indexation", "Contrôle qualité", "Migration de fonds existants"], "services/numerisation/"),
-        ("software", "Software", "blocks", "archiva360-recherche-intelligente.webp", "ARCHIVA360, la plateforme",
+        ("software", "Software", "blocks", "archiva360-recherche.webp", "ARCHIVA360, la plateforme",
          "GED, archivage électronique, records management, courrier, parapheur et assistance documentaire dans un seul outil, hébergé ou sur site.",
          ["De la capture à la conservation, dans un seul outil", "Recherche plein texte, ou avec vos mots", "Circuits, courrier et parapheur", "Application mobile ARCHIVA GO"], "archiva360/"),
-        ("trust", "Trust & Preservation", "shield", "archiva360-compliance-center.webp", "Garantir l'intégrité dans la durée",
+        ("trust", "Trust & Preservation", "shield", "archiva360-controle-integrite.webp", "Garantir l'intégrité dans la durée",
          "Empreinte de chaque fichier, journal vérifiable, sauvegarde hors du serveur dont la restauration est essayée, et une démarche de préservation inspirée du modèle OAIS.",
          ["Double authentification et journal d'audit", "Empreinte SHA-256 et contrôle d'intégrité", "Sauvegarde et essai de restauration", "Plan de préservation construit avec vous"], "solutions/preservation-numerique/"),
     ]
@@ -97,7 +97,7 @@ def build_home():
             ("Records management", "Règles de conservation et échéances automatiques.", "hourglass"),
             ("Courrier et parapheur", "Enregistrer, affecter, viser et signer.", "inbox")]], n=2, cls="gap-sm")
         + buttons(btn("Découvrir ARCHIVA360", "~/archiva360/", "white"), btn("Les modules", "~/archiva360/modules/", "outline")).replace('class="wp-block-buttons', 'class="wp-block-buttons mt-l')
-        + '</div><div class="wp-block-column">' + img("archiva360-workflow.webp", "Illustration : circuits de validation dans ARCHIVA360", frame=True) + "</div></div>"
+        + '</div><div class="wp-block-column">' + img("archiva360-circuit.webp", "Capture d'écran : suivi d'un circuit de validation", frame=True) + "</div></div>"
         + notice("<strong>Une règle non négociable :</strong> l'IA assiste, elle ne décide pas. Destruction, classement définitif et droits d'accès sont toujours validés par une personne habilitée, avec traçabilité.").replace('class="notice"', 'class="notice mt-l"'), "navy")
 
     sectors = section(intro("Pour les organisations qui ne peuvent pas perdre un document", "Administrations, banques, assurances, hôpitaux, universités, industries : chaque secteur a ses documents et ses obligations.", "Secteurs", split=True)
@@ -134,7 +134,7 @@ def build_home():
                    + intro("Questions fréquentes", "Les questions que nous posent le plus souvent les directions générales, les DSI et les archivistes.", "FAQ")
                    + btn("Nous contacter", "~/contact/", "outline") + '</div><div class="wp-block-column">'
                    + faq([("ADA est-il un éditeur de logiciel ou un prestataire de services ?", "Les deux. ADA commence comme une société de transformation documentaire (conseil, numérisation, migration) et édite la plateforme ARCHIVA360. Vous pouvez faire appel à nos services, à la plateforme, ou aux deux."),
-                          ("Nos données restent-elles en Côte d'Ivoire ?", "Vous choisissez : hébergement par ADA, cloud privé, installation dans vos locaux ou architecture hybride. Pour les administrations, nous privilégions la souveraineté des données."),
+                          ("Nos données restent-elles en Côte d'Ivoire ?", "Vous choisissez : un serveur hébergé par ADA, ou une installation dans vos propres locaux, qui garde vos données chez vous. Nous vous indiquons toujours le lieu d'hébergement avant de commencer."),
                           ("Combien coûte un projet ?", "Cela dépend des volumes, du nombre d'utilisateurs et du niveau de sécurité. Les abonnements démarrent à partir de 25 000 FCFA par mois ; la numérisation est facturée à la page ou au projet. Un audit permet de chiffrer précisément."),
                           ("Faut-il tout numériser ?", "Non. L'audit identifie les fonds prioritaires : les documents les plus consultés, les plus précieux ou les plus menacés. Les autres peuvent rester sur papier, inventoriés et localisés."),
                           ("La plateforme est-elle conforme à la réglementation ivoirienne ?", "ARCHIVA360 est conçue à partir du cadre ivoirien (transactions électroniques, archivage électronique, protection des données) et des normes internationales. Nous faisons valider chaque dispositif par un juriste et ne revendiquons aucune conformité sans validation indépendante.")])
