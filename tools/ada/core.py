@@ -32,7 +32,7 @@ SITE = {
     "base_url": "https://adarchives.pro/",
     "theme": "wp-content/themes/ada-archives/",
     "uploads": "wp-content/uploads/2026/09/",
-    "version": "1.8.1",
+    "version": "1.8.2",
 }
 
 PAGES = []          # every generated page, in registration order
@@ -196,6 +196,9 @@ def _menu_html(page):
             f'<div class="mega-menu__intro"><h3>{intro_t}</h3><p>{intro_p}</p>'
             f'<a class="more-link" href="~/{m["url"]}">{intro_btn} {icon("arrow-right")}</a></div>'
             f'<ul class="sub-menu{colcls}">{"".join(items)}</ul></div></div></div></li>')
+    # Sur téléphone, la barre du haut est masquée : la connexion et l'audit sont repris dans le menu.
+    out.append(f'<li class="menu-item menu-item-extra"><a href="~/espace-client/"><span>{icon("user")}Espace client · Se connecter</span></a></li>')
+    out.append('<li class="menu-item menu-item-extra"><a href="~/contact/?sujet=audit"><span>Demander un audit</span></a></li>')
     out.append("</ul>")
     return "".join(out)
 
@@ -377,6 +380,7 @@ def _header(page):
     <div class="header-actions">
       <button class="search-toggle" aria-expanded="false" aria-controls="header-search" aria-label="Rechercher">{icon("search")}</button>
       {btn("Demander un audit", "~/contact/?sujet=audit", arrow=False, small=True)}
+      <a class="header-login" href="~/espace-client/">{icon("user")}<span>Connexion</span></a>
       <button class="menu-toggle" aria-controls="site-navigation" aria-expanded="false" aria-label="Ouvrir le menu">{icon("menu")}</button>
     </div>
   </div>
