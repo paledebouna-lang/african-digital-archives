@@ -206,6 +206,19 @@ function linkCheck(list) {
   for (const p of pages()) { const h = fs.readFileSync(path.join(ROOT, p, 'index.html'), 'utf8'); if (/appwrite\.io|archiva360-auth\.js/.test(h)) leftovers.push(p); }
   check('Connexion : plus aucune page ne charge l’ancien prototype', leftovers.length === 0, leftovers.join(', '));
 
+  // Téléphone : la barre du haut est masquée, la connexion doit rester accessible
+  const phone = await browser.newContext({ viewport: { width: 390, height: 844 } }); const ph = await phone.newPage();
+  await ph.goto(BASE);
+  check('Téléphone : bouton « Connexion » visible dans l’en-tête', await ph.isVisible('.header-login') && !(await ph.isVisible('.top-bar')));
+  await ph.evaluate(() => { const n = document.getElementById('cookie-notice'); if (n) n.remove(); });
+  await ph.click('.menu-toggle');
+  check('Téléphone : « Espace client » et « Demander un audit » dans le menu', (await ph.locator('.menu-item-extra:visible').count()) === 2);
+  await ph.click('.header-login'); await ph.waitForLoadState('load');
+  check('Téléphone : « Connexion » mène à l’espace client', ph.url().endsWith('/espace-client/'));
+  const wide = await ctx.newPage(); await wide.goto(BASE);
+  check('Ordinateur : pas de doublon de connexion dans l’en-tête', !(await wide.isVisible('.header-login')) && (await wide.locator('.menu-item-extra:visible').count()) === 0);
+  await wide.close(); await phone.close();
+
   await browser.close();
   const failed = results.filter(r => !r.ok);
   console.log(`\n${results.length - failed.length}/${results.length} tests réussis`);

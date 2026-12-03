@@ -163,6 +163,9 @@ code{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-siz
 .search-toggle svg{width:19px;height:19px}
 .menu-toggle{display:none;border:0;background:transparent;color:var(--wp--preset--color--navy);width:44px;height:44px;cursor:pointer;border-radius:6px}
 .menu-toggle svg{width:26px;height:26px}
+.header-login{display:none;align-items:center;gap:6px;padding:9px 12px;border:1px solid var(--wp--preset--color--line);border-radius:6px;font-size:14px;font-weight:600;color:var(--wp--preset--color--navy);text-decoration:none;white-space:nowrap}
+.header-login svg{width:16px;height:16px}
+.main-navigation .menu-item-extra{display:none}
 
 .header-search{position:absolute;left:0;right:0;top:100%;background:#fff;border-top:1px solid var(--wp--preset--color--line);box-shadow:0 20px 30px rgba(10,21,65,.1);padding:26px 0;display:none}
 .header-search.is-open{display:block}
@@ -176,6 +179,10 @@ code{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-siz
 @media (max-width:1024px){
   :root{--header-h:70px}
   .menu-toggle{display:grid;place-items:center}
+  .header-actions{margin-left:auto}
+  .main-navigation>ul>li.menu-item-extra{display:block}
+  .main-navigation .menu-item-extra a span{display:inline-flex;align-items:center;gap:8px}
+  .main-navigation .menu-item-extra svg{width:18px;height:18px}
   .main-navigation{position:fixed;inset:calc(var(--header-h) + 0px) 0 0 0;height:auto;background:#fff;overflow-y:auto;display:none;border-top:1px solid var(--wp--preset--color--line);margin:0}
   .main-navigation.toggled{display:block}
   .main-navigation>ul{flex-direction:column;height:auto;padding:8px 16px 40px}
@@ -192,7 +199,7 @@ code{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-siz
   .mega-menu .container{padding:0}
   body.menu-open{overflow:hidden}
 }
-@media (max-width:600px){.site-description{display:none}.custom-logo{width:auto;height:36px}.header-actions .search-toggle{display:none}}
+@media (max-width:600px){.header-login{display:inline-flex}.site-description{display:none}.custom-logo{width:auto;height:36px}.header-actions .search-toggle{display:none}}
 
 /* ==========================================================================
    5. Buttons (block + classic)
