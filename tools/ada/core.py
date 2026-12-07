@@ -32,7 +32,7 @@ SITE = {
     "base_url": "https://adarchives.pro/",
     "theme": "wp-content/themes/ada-archives/",
     "uploads": "wp-content/uploads/2026/09/",
-    "version": "1.8.2",
+    "version": "1.9.0",
 }
 
 PAGES = []          # every generated page, in registration order
