@@ -1,6 +1,6 @@
 /**
  * ADA Archives — theme scripts
- * @version 1.4.2
+ * @version 1.5.0
  */
 ( function () {
 	'use strict';
@@ -357,4 +357,28 @@
 
 	/* Year */
 	$$( '.current-year' ).forEach( function ( el ) { el.textContent = new Date().getFullYear(); } );
+
+	/* ------------------------------------------------------------------
+	 * Apparition douce au défilement. Amélioration progressive : sans
+	 * JavaScript, sans IntersectionObserver ou si l'utilisateur réduit les
+	 * animations, tout reste visible tel quel.
+	 * ------------------------------------------------------------------ */
+	var calm = window.matchMedia && window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
+	if ( !calm && 'IntersectionObserver' in window ) {
+		var targets = $$( '.wp-block-media-text, .card, .module, .post-card, .sector-tile, .stat, .wp-block-group .section-intro, .browser-frame, .archi__box, .cta-band' )
+			.filter( function ( el ) { return !el.closest( '.site-header, .page-hero, .hero' ); } );
+		var io = new IntersectionObserver( function ( entries ) {
+			entries.forEach( function ( e ) {
+				if ( e.isIntersecting ) { e.target.classList.add( 'is-in' ); io.unobserve( e.target ); }
+			} );
+		}, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 } );
+		var vh = window.innerHeight || 800;
+		targets.forEach( function ( el, i ) {
+			if ( el.getBoundingClientRect().top < vh ) { return; }          // déjà à l'écran : rien ne bouge
+			el.classList.add( 'reveal' );
+			el.style.transitionDelay = ( ( i % 4 ) * 60 ) + 'ms';            // cartes voisines en léger décalé
+			io.observe( el );
+		} );
+		window.addEventListener( 'beforeprint', function () { targets.forEach( function ( el ) { el.classList.add( 'is-in' ); } ); } );
+	}
 }() );

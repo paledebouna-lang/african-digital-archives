@@ -194,9 +194,9 @@ def build_company():
                        + '<ol class="chain">' + "".join(f"<li><b>{s}</b></li>" for s in ["Prospection", "Diagnostic gratuit", "Audit documentaire", "Plan d'archivage", "Projet pilote", "Numérisation", "ARCHIVA360", "Formation", "Déploiement"]) + "</ol>"
                        + '<p class="has-text-align-center has-muted-color mt-m">… puis un abonnement annuel pour l\'hébergement, la maintenance, le support et l\'évolution.</p>', "mist")
              + section(intro("La feuille de route produit", "", "Versions") + cols(
-                 card("Disponible", "Documents, dossiers, métadonnées, versions, OCR, recherche, droits, journal d'audit, conservation et élimination, circuits, courrier, parapheur et signature simple, capture, modules métier et packs, API, annuaire et connexion unique, application mobile, assistant documentaire, sauvegarde.", "check-circle", tag="Aujourd'hui"),
-                 card("En préparation", "Suivi des boîtes d'archives physiques (étiquettes, prêts), signature par certificat, horodatage par un tiers, partage avec l'extérieur, portail de consultation, chiffrement des fichiers au repos.", "layers", tag="Ensuite"),
-                 card("À terme", "Identification et migration des formats, assistant conversationnel, comparaison de documents, stockage redondant, réseau africain d'archives.", "globe", tag="Plus tard"), n=3)),
+                 card("Disponible", "Documents, dossiers, métadonnées, versions, OCR, recherche, droits, journal d'audit, conservation et élimination, circuits, courrier, parapheur et signature simple, capture, scans en PDF/A, contrôle qualité par échantillon, inventaire des fonds, suivi des boîtes d'archives (étiquettes, prêts, récolements), notes de service, chiffrement des fichiers, identification des formats, modules métier et packs, API, annuaire et connexion unique, application mobile, assistant documentaire, sauvegarde hors du serveur.", "check-circle", tag="Aujourd'hui"),
+                 card("En préparation", "Signature par certificat, horodatage par un tiers de confiance, partage avec l'extérieur, portail de consultation, validation des paquets SEDA avec un service d'archives.", "layers", tag="Ensuite"),
+                 card("À terme", "Assistant conversationnel, comparaison de documents, stockage redondant, réseau africain d'archives.", "globe", tag="Plus tard"), n=3)),
              nav="entreprise"))
 
     roles = [("Direction générale", "Pilote la stratégie, les partenariats et le développement.", "briefcase"),

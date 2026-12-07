@@ -996,3 +996,12 @@ label{display:block;font-weight:600;font-size:14.5px;color:var(--wp--preset--col
 /* Zones tactiles : au moins 24 px de haut sur mobile */
 .footer-widgets .menu a,.site-info a,.cat-links a,.post-categories a{display:inline-block;padding:3px 0}
 .footer-widgets .menu li{margin-bottom:4px}
+/* Apparition douce au défilement (theme.js) — jamais quand l'utilisateur réduit les animations */
+@media (prefers-reduced-motion:no-preference){
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1)}
+.reveal.is-in{opacity:1;transform:none}
+.browser-frame{transition:transform .35s ease,box-shadow .35s ease}.browser-frame:hover{transform:translateY(-4px);box-shadow:0 30px 60px rgba(10,21,65,.16)}
+.module{transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}.module:hover{transform:translateY(-3px);box-shadow:0 16px 32px rgba(10,21,65,.10)}
+}
+@media print{.reveal{opacity:1!important;transform:none!important}}
+
